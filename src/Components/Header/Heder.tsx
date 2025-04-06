@@ -264,7 +264,7 @@ const Header: React.FC = () => {
   const location = useLocation();
   const menuRef = useRef<HTMLDivElement>(null);
   const { cart } = useCart();
-  const user = useSelector<RootState>((state) => state.userSlice.user) as User;
+  const {user} = useSelector<RootState,UserState>((state) => state.userSlice) ;
   const dispatch = useDispatch();
 
   const cartCount = cart.reduce((total: any, item: { quantity: any }) => total + item.quantity, 0);
@@ -327,7 +327,8 @@ const Header: React.FC = () => {
               </button>
               {isProfileOpen && (
                 <div className="absolute right-0 mt-2 w-40 bg-white border rounded-lg shadow-lg z-10">
-                  <Link to="/dashboard" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Dashboard</Link>
+                  <Link to="/profile" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Profile</Link>
+                  {user.role === "admin" &&<Link to="/admin/dashboard" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Admin Dashboard</Link>}
                   <button onClick={logoutHandler} className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Logout</button>
                 </div>
               )}

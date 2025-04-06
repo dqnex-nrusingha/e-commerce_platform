@@ -5,6 +5,7 @@ interface UserRegister{
     lastname:string,
     username:string,
     email:string,
+    role:String,
     password:string
 }
 
@@ -25,6 +26,7 @@ interface User {
     lastname: string;
     username: string;
     email: string;
+    role:String;
     password: string;
     createdAt: string;  // ISO date string
     updatedAt: string;  // ISO date string
@@ -45,3 +47,24 @@ interface StampForm {
   stock: number;
   images: File[];
 }
+
+
+interface Stamp {
+    _id: string;
+    name: string;
+    description: string;
+    price: number;
+    stock: number;
+    images: Array<{
+      publicUrl: string;
+      publicId: string;
+    }>;
+    createdAt: string;
+    updatedAt: string;
+  }
+  
+  type StampResponse = {
+    success: boolean;
+    stamps: Stamp[];
+  };
+  

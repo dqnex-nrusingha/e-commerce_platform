@@ -17,6 +17,11 @@ import { useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { setUser } from "./Redux/Reducer/userSlice";
 import AddStamp from "./Pages/AddStamp";
+import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
+import AdminDashboard from "./Components/Admin/AdminDashboard";
+import AdminLayout from "./Components/Admin/AdminLayout";
+import AllStamp from "./Pages/AdminPages/AllStamp";
+import UserLayout from "./Components/User/UserLayout";
 
 
 
@@ -33,25 +38,28 @@ const App = () => {
     <CartProvider>
       <BrowserRouter>
         <div className="flex flex-col min-h-screen whitespace-normal break-words">
-        <Header />
-        <div className="h-24.5"/>
         <Routes>
-          <Route path="/" element={<Home/>}/>
-          <Route path="/login" element={<Login/>} />
-          <Route path="/signup" element={<SignUp/>}/> 
-          <Route path="/about-us" element={<AboutUs/>}/>
-          <Route path="/retail-sales" element={<RetailSales/>}/>
-         
-          <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/contact-us" element={<ContactUs/>} />
-          <Route path="/paymentmethod" element={<PaymentMethod/>} />
-          <Route path="/checkout" element={<CheckoutPage/>} />
-
+          {/* user routes */}
+          <Route path="/" element={<UserLayout/>}>
+            <Route path="/" element={<Home/>}/>
+            <Route path="/login" element={<Login/>} />
+            <Route path="/signup" element={<SignUp/>}/> 
+            <Route path="/about-us" element={<AboutUs/>}/>
+            <Route path="/retail-sales" element={<RetailSales/>}/>
+          
+            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/contact-us" element={<ContactUs/>} />
+            <Route path="/paymentmethod" element={<PaymentMethod/>} />
+            <Route path="/checkout" element={<CheckoutPage/>} />
+          </Route>
           {/* admin routes  */}
-          <Route path="/admin/addstamp" element={<AddStamp/>} />
+          <Route path="/admin" element={<AdminLayout/>}>
+            <Route path="dashboard" element={<AdminDashboard/>}/>
+            <Route path="addstamp" element={<AddStamp/>}/>
+            <Route path="stamps" element={<AllStamp/>}/>
+          </Route> 
         </Routes>
-        <Footer />
         </div>
       </BrowserRouter>
     </CartProvider> 
