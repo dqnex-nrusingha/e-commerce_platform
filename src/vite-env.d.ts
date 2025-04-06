@@ -5,7 +5,6 @@ interface UserRegister{
     lastname:string,
     username:string,
     email:string,
-    role:String,
     password:string
 }
 

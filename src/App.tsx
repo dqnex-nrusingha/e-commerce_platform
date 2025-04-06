@@ -1,6 +1,4 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Header from "./Components/Header/Heder";
-import Footer from "./Components/Footer/Footer";
 import Home from "./Pages/Home";
 import AboutUs from "./Pages/AboutUs";
 import RetailSales from "./Pages/RetailSales";
@@ -17,7 +15,6 @@ import { useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { setUser } from "./Redux/Reducer/userSlice";
 import AddStamp from "./Pages/AddStamp";
-import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import AdminDashboard from "./Components/Admin/AdminDashboard";
 import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
