@@ -1,10 +1,9 @@
 import { useAllStampsQuery } from "../../Redux/Api/adminApi";
-import { FiImage, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiImage, FiEdit2, FiTrash2, FiToggleLeft, FiToggleRight } from 'react-icons/fi';
 
 const AllStamp = () => {
   const res = useAllStampsQuery();
   const stamps = res.data?.stamps;
-
   return (
     <div className="w-[100%] overflow-x-auto border border-gray-200 rounded-lg shadow-sm mt-16">
       <table className="min-w-full divide-y divide-gray-200">
@@ -24,6 +23,9 @@ const AllStamp = () => {
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Stock
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Status
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Actions
@@ -84,15 +86,37 @@ const AllStamp = () => {
                 </span>
               </td>
 
+              {/* Status */}
+              <td className="px-6 py-4 whitespace-nowrap">
+                <button
+                  className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${
+                    stamp.active
+                      ? 'bg-green-100 text-green-800'
+                      : 'bg-red-100 text-red-800'
+                  }`}
+                  onClick={() => {
+                    // Implementation to toggle status would go here
+                    console.log('Toggle status for:', stamp._id);
+                  }}
+                >
+                  {stamp.active ? (
+                    <FiToggleRight className="h-5 w-5 text-green-600" />
+                  ) : (
+                    <FiToggleLeft className="h-5 w-5 text-red-600" />
+                  )}
+                  {stamp.active ? 'Active' : 'Inactive'}
+                </button>
+              </td>
+
               {/* Actions */}
               <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                 <div className="flex space-x-3">
                   <button className="text-blue-600 hover:text-blue-900 p-1 rounded-md hover:bg-blue-50 transition-colors">
                     <FiEdit2 className="h-5 w-5" />
                   </button>
-                  <button className="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50 transition-colors">
+                  {!stamp?.active && <button className="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50 transition-colors">
                     <FiTrash2 className="h-5 w-5" />
-                  </button>
+                  </button>}
                 </div>
               </td>
             </tr>

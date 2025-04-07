@@ -50,7 +50,7 @@ const Login = () => {
             name="email"
             value={form.email}
             onChange={handleChange}
-            className="mt-1 w-full rounded-md border-gray-300 p-2"
+            className="mt-1 w-full rounded-md border border-gray-300 p-2 focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
         </div>
@@ -62,7 +62,7 @@ const Login = () => {
             name="password"
             value={form.password}
             onChange={handleChange}
-            className="mt-1 w-full rounded-md border-gray-300 p-2"
+            className="mt-1 w-full rounded-md border border-gray-300 p-2 focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
         </div>

@@ -54,6 +54,7 @@ interface Stamp {
     description: string;
     price: number;
     stock: number;
+    active:boolean;
     images: Array<{
       publicUrl: string;
       publicId: string;
