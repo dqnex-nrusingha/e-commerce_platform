@@ -7,8 +7,16 @@ export const adminApi = createApi({
     allStamps:build.query<StampResponse,void>({
       query: () => "/api/v1/admin/getallstamp"
     }),
+
+    deleteStamp:build.mutation<StampResponse,String>({
+      query: (id) => ({
+      url:  `/api/v1/admin/deleteStamp/${id}`,
+      method: 'DELETE',
+      }),
+    }),
   }),
 })
 
-export const { useAllStampsQuery } = adminApi;
+export const { useAllStampsQuery,useDeleteStampMutation } = adminApi;
 export default adminApi
+

@@ -1,8 +1,10 @@
-import { useAllStampsQuery } from "../../Redux/Api/adminApi";
+import { useAllStampsQuery, useDeleteStampMutation } from "../../Redux/Api/adminApi";
 import { FiImage, FiEdit2, FiTrash2, FiToggleLeft, FiToggleRight } from 'react-icons/fi';
 
 const AllStamp = () => {
   const res = useAllStampsQuery();
+  const [deleteStamp,{data,isLoading}] = useDeleteStampMutation();
+  console.log(data,isLoading)
   const stamps = res.data?.stamps;
   return (
     <div className="w-[100%] overflow-x-auto border border-gray-200 rounded-lg shadow-sm mt-16">
@@ -114,9 +116,9 @@ const AllStamp = () => {
                   <button className="text-blue-600 hover:text-blue-900 p-1 rounded-md hover:bg-blue-50 transition-colors">
                     <FiEdit2 className="h-5 w-5" />
                   </button>
-                  {!stamp?.active && <button className="text-red-600 hover:text-red-900 p-1 rounded-md hover:bg-red-50 transition-colors">
+                  <button className={`${stamp?.active ? 'text-gray-600 hover:text-gray-900' : 'text-red-600 hover:text-red-900'} p-1 rounded-md hover:bg-red-50 transition-colors`} disabled={stamp?.active} onClick={()=>{deleteStamp(stamp._id)}}>
                     <FiTrash2 className="h-5 w-5" />
-                  </button>}
+                  </button>
                 </div>
               </td>
             </tr>

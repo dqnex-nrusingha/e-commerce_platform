@@ -4,13 +4,13 @@ import { FC, ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
 const ProtectedRoute: FC<{ children: ReactNode }> = ({ children }) => {
-  const { user } = useSelector<RootState, UserState>(state => state.userSlice);
+  const { user,loading } = useSelector<RootState, UserState>(state => state.userSlice);
 
-  return user?.role === "admin" ? (
+  return loading ? <h1>...Loading</h1> : (user?.role === "admin" ? (
     <>{children}</>
   ) : (
     <Navigate to="/" />
-  );
+  ))
 };
 
 export default ProtectedRoute;
