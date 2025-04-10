@@ -19,6 +19,7 @@ import AdminDashboard from "./Components/Admin/AdminDashboard";
 import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
 import UserLayout from "./Components/User/UserLayout";
+import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
 
 
 
@@ -55,6 +56,7 @@ const App = () => {
             <Route path="dashboard" element={<AdminDashboard/>}/>
             <Route path="addstamp" element={<AddStamp/>}/>
             <Route path="stamps" element={<AllStamp/>}/>
+            <Route path="stamps/:id" element={<UpdateStamp/>}/>
           </Route> 
         </Routes>
         </div>

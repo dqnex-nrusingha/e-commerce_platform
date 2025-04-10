@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useAllStampsQuery, useDeleteStampMutation } from "../../Redux/Api/adminApi";
 import { FiImage, FiEdit2, FiTrash2, FiToggleLeft, FiToggleRight } from 'react-icons/fi';
 
@@ -113,9 +114,9 @@ const AllStamp = () => {
               {/* Actions */}
               <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                 <div className="flex space-x-3">
-                  <button className="text-blue-600 hover:text-blue-900 p-1 rounded-md hover:bg-blue-50 transition-colors">
+                  <Link to={`${stamp._id}`} className="text-blue-600 hover:text-blue-900 p-1 rounded-md hover:bg-blue-50 transition-colors">
                     <FiEdit2 className="h-5 w-5" />
-                  </button>
+                  </Link>
                   <button className={`${stamp?.active ? 'text-gray-600 hover:text-gray-900' : 'text-red-600 hover:text-red-900'} p-1 rounded-md hover:bg-red-50 transition-colors`} disabled={stamp?.active} onClick={()=>{deleteStamp(stamp._id)}}>
                     <FiTrash2 className="h-5 w-5" />
                   </button>
