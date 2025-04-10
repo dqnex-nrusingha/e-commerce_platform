@@ -188,7 +188,7 @@ const UpdateStamp: React.FC = () => {
           withCredentials: true,
         }
       );
-
+      console.log(res)
       toast.success("Stamp updated successfully!");
       navigate("/admin/stamps");
     } catch (error: any) {
