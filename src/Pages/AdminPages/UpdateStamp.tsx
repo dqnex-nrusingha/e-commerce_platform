@@ -203,7 +203,7 @@ const UpdateStamp: React.FC = () => {
         console.log(key, value);
       }
 
-      const res = await axios.put(
+      await axios.put(
         `${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/updateStamp/${id}`,
         formData,
         {
