@@ -7,6 +7,7 @@ const AllStamp = () => {
   const [deleteStamp,{data,isLoading}] = useDeleteStampMutation();
   console.log(data,isLoading)
   const stamps = res.data?.stamps;
+  console.log(stamps)
   return (
     <div className="w-[100%] overflow-x-auto border border-gray-200 rounded-lg shadow-sm mt-16">
       <table className="min-w-full divide-y divide-gray-200">
