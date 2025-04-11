@@ -59,8 +59,8 @@ interface Stamp {
       publicUrl: string;
       publicId: string;
     }>;
-    createdAt: string;
-    updatedAt: string;
+    createdAt?: string;
+    updatedAt?: string;
   }
   
   type StampResponse = {
@@ -68,3 +68,15 @@ interface Stamp {
     stamps: Stamp[];
   };
   
+  type SingleStampResponse = {
+    success: boolean;
+    stamp: Stamp;
+  };
+  
+interface StampState {
+  stamps: Stamp[];
+  selectedStamp?: Stamp;
+  loading: boolean;
+  success: boolean;
+  error?: string;
+}

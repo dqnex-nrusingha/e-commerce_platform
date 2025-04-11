@@ -76,6 +76,11 @@ const AddStamp: React.FC = () => {
       return;
     }
 
+    if (form.images.length > 1) {
+      toast.error("Only One File Is Allowed");
+      return;
+    }
+
     try {
       const formData = new FormData();
       formData.append("name", form.name);

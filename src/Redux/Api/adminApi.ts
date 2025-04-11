@@ -1,22 +1,35 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-// Define a service using a base URL and expected endpoint
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
 export const adminApi = createApi({
   reducerPath: 'adminApi',
-  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_BACKEND_URL,credentials:"include" }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: import.meta.env.VITE_BACKEND_URL,
+    credentials: "include"
+  }),
+  keepUnusedDataFor: 0, // disables caching globally
   endpoints: (build) => ({
-    allStamps:build.query<StampResponse,void>({
-      query: () => "/api/v1/admin/getallstamp"
+    allStamps: build.query<StampResponse, void>({
+      query: () => "/api/v1/admin/getallstamp",
+      keepUnusedDataFor: 0, // disable cache for this query
     }),
-
-    deleteStamp:build.mutation<StampResponse,String>({
+    singleStamps: build.query<SingleStampResponse, string>({
+      query: (id) => `/api/v1/admin/getstamp/${id}`,
+      keepUnusedDataFor: 0,
+    }),
+    deleteStamp: build.mutation<StampResponse, string>({
       query: (id) => ({
-      url:  `/api/v1/admin/deleteStamp/${id}`,
-      method: 'DELETE',
+        url: `/api/v1/admin/deleteStamp/${id}`,
+        method: 'DELETE',
       }),
     }),
   }),
-})
+});
 
-export const { useAllStampsQuery,useDeleteStampMutation } = adminApi;
-export default adminApi
+export const {
+  useAllStampsQuery,
+  useDeleteStampMutation,
+  useSingleStampsQuery
+} = adminApi;
+
+export default adminApi;
 

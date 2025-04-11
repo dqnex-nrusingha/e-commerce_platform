@@ -10,7 +10,7 @@ interface StampForm {
   price: number;
   stock: number;
   active: boolean;
-  images: (File | { publicUrl: string; publicId: string })[];
+  images: ({ publicUrl: string; publicId: string }|File)[];
 }
 
 const UpdateStamp: React.FC = () => {
@@ -132,6 +132,12 @@ const UpdateStamp: React.FC = () => {
     }
   };
 
+  function isUploadedImage(
+    img: { publicUrl: string; publicId: string } | File
+  ): img is { publicUrl: string; publicId: string } {
+    return (img as any).publicId !== undefined;
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -149,7 +155,13 @@ const UpdateStamp: React.FC = () => {
       toast.error("Stock cannot be negative");
       return;
     }
+
+    if (previewImages.length > 1) {
+      toast.error("only one image is allowed");
+      return;
+    }
     
+    // Check if at least one image remains (either existing or new)
     if (existingImages.length === 0 && form.images.every(img => !(img instanceof File))) {
       toast.error("Please upload at least one image");
       return;
@@ -165,18 +177,31 @@ const UpdateStamp: React.FC = () => {
       if (form.stock !== initialFormData?.stock) formData.append("stock", form.stock.toString());
       if (form.active !== initialFormData?.active) formData.append("active", form.active.toString());
       
-      // Handle images - only send new files and changes to existing images
+      // Handle images - only send new files that were added
       const newImageFiles = form.images.filter(img => img instanceof File) as File[];
       newImageFiles.forEach(file => {
         formData.append("newImages", file);
       });
-      
-      // Send only the remaining existing images
-      existingImages.forEach(img => {
-        formData.append("existingImages", img.publicId);
-      });
 
-      console.log(formData)
+      // Calculate which existing images were removed
+      const initialImageIds =initialFormData?.images?.flatMap((img) =>isUploadedImage(img) ? [img.publicId] : []) || [];
+
+      const removedImageIds = initialImageIds.filter(id => 
+        !existingImages.some(img => img.publicId === id)
+      );
+
+      
+
+      // Only send removed image IDs to backend
+      if (removedImageIds.length > 0) {
+        formData.append("removedImages", JSON.stringify(removedImageIds));
+      }
+
+      // Debug log
+      console.log("FormData contents:");
+      for (const [key, value] of formData.entries()) {
+        console.log(key, value);
+      }
 
       const res = await axios.put(
         `${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/updateStamp/${id}`,
@@ -188,7 +213,7 @@ const UpdateStamp: React.FC = () => {
           withCredentials: true,
         }
       );
-      console.log(res)
+      
       toast.success("Stamp updated successfully!");
       navigate("/admin/stamps");
     } catch (error: any) {
