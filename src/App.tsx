@@ -20,6 +20,8 @@ import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
 import UserLayout from "./Components/User/UserLayout";
 import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
+import SuccessPage from "./Pages/SuccessPage";
+import CancelPage from "./Pages/CancelPage";
 
 
 
@@ -50,6 +52,8 @@ const App = () => {
             <Route path="/contact-us" element={<ContactUs/>} />
             <Route path="/paymentmethod" element={<PaymentMethod/>} />
             <Route path="/checkout" element={<CheckoutPage/>} />
+            <Route path="/success" element={<SuccessPage />} />
+            <Route path="/cancel" element={<CancelPage />} />
           </Route>
           {/* admin routes  */}
           <Route path="/admin" element={<AdminLayout/>}>
@@ -57,6 +61,7 @@ const App = () => {
             <Route path="addstamp" element={<AddStamp/>}/>
             <Route path="stamps" element={<AllStamp/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
+            
           </Route> 
         </Routes>
         </div>
