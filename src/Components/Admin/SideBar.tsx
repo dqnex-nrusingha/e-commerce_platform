@@ -65,7 +65,7 @@ const SideBar: React.FC = () => {
       {/* Sidebar */}
       <div
         id="sidebar"
-        className={`fixed lg:relative z-30 w-64 min-h-screen bg-gray-800 text-white overflow-y-auto transition-all duration-300 ease-in-out
+        className={`fixed min-w-[260px] lg:relative z-30 w-64 min-h-screen bg-gray-800 text-white overflow-y-auto transition-all duration-300 ease-in-out
           ${isOpen ? 'left-0' : '-left-64'} lg:left-0`}
       >
         <div className="p-4 border-b border-gray-700 flex justify-between items-center">

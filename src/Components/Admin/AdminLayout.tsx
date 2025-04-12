@@ -5,9 +5,9 @@ import SideBar from "./SideBar";
 const AdminLayout = () => {
   return (
     <ProtectedRoute>
-      <div className="flex">
+      <div className="flex w-screen">
         <SideBar />
-        <div className="flex-1 p-4">
+        <div className="flex-1 p-4 overflow-hidden">
           <Outlet />
         </div>
       </div>
