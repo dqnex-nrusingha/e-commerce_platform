@@ -10,12 +10,20 @@ import {
   FiToggleLeft,
   FiToggleRight,
 } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const AllStamp = () => {
-  const res = useAllStampsQuery();
-  const [deleteStamp] = useDeleteStampMutation();
+  const {data:data1,isLoading:load} = useAllStampsQuery();
+  const [stamps,setStamps] = useState<Stamp[]>();
+  const [deleteStamp,{isLoading}] = useDeleteStampMutation();
 
-  const stamps = res.data?.stamps;
+  useEffect(()=>{
+    if(data1){
+      setStamps(data1.stamps);
+    }
+  },[data1?.stamps])
 
   const formatDate = (isoString: string) => {
     const date = new Date(isoString);
@@ -24,6 +32,7 @@ const AllStamp = () => {
 
   return (
     <div className="w-full overflow-x-auto border border-gray-200 rounded-lg shadow-sm mt-16">
+      {(isLoading || load) && <FullscreenLoader/>}
       <table className="min-w-full divide-y divide-gray-200 text-sm md:text-base">
         <thead className="bg-gray-50">
           <tr>
@@ -152,9 +161,20 @@ const AllStamp = () => {
                         : "text-red-600 hover:text-red-900"
                     } p-1 rounded-md hover:bg-red-50 transition-colors`}
                     disabled={stamp?.active}
-                    onClick={() => {
-                      deleteStamp(stamp._id);
+                    onClick={async () => {
+                      try {
+                        const result = await deleteStamp(stamp._id).unwrap();
+                        if(result?.stamps) {
+                          setStamps(result.stamps);
+                        }
+                        if(result?.message) {
+                          toast.success(result.message);
+                        }
+                      } catch (error) {
+                        toast.error("Failed to delete stamp");
+                      }
                     }}
+                    
                   >
                     <FiTrash2 className="h-5 w-5" />
                   </button>

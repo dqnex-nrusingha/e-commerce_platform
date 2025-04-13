@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
+import FullscreenLoader from "../Components/Loader/FullscreenLoader";
 
 const AddStamp: React.FC = () => {
   const [form, setForm] = useState<StampForm>({
@@ -12,6 +13,7 @@ const AddStamp: React.FC = () => {
   });
 
   const [previewImages, setPreviewImages] = useState<string[]>([]);
+   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -82,6 +84,7 @@ const AddStamp: React.FC = () => {
     }
 
     try {
+      setIsLoading(true)
       const formData = new FormData();
       formData.append("name", form.name);
       formData.append("description", form.description);
@@ -110,10 +113,13 @@ const AddStamp: React.FC = () => {
     } catch (error: any) {
       console.log(error)
       toast.error(error.response?.data?.message || "Failed to add stamp");
+    }finally{
+      setIsLoading(false)
     }
   }
   return (
     <div className="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow-md">
+      {isLoading && <FullscreenLoader/>}
       <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Add New Stamp</h2>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>

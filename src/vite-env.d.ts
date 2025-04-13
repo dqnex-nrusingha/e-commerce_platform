@@ -66,6 +66,7 @@ interface Stamp {
   type StampResponse = {
     success: boolean;
     stamps: Stamp[];
+    message:String;
   };
   
   type SingleStampResponse = {

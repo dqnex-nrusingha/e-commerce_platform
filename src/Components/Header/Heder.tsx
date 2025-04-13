@@ -8,6 +8,7 @@ import axios from "axios";
 import { setUser } from "../../Redux/Reducer/userSlice";
 import { toast } from "react-toastify";
 import { useEffect, useRef, useState } from "react";
+import FullscreenLoader from "../Loader/FullscreenLoader";
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,7 @@ const Header: React.FC = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const { cart } = useCart();
-  const {user} = useSelector<RootState,UserState>((state) => state.userSlice);
+  const {user,loading} = useSelector<RootState,UserState>((state) => state.userSlice);
   const dispatch = useDispatch();
 
   const cartCount = cart.reduce((total: any, item: { quantity: any }) => total + item.quantity, 0);
@@ -54,6 +55,7 @@ const Header: React.FC = () => {
 
   return (
     <header className="bg-white text-blue-800 fixed top-0 left-0 w-full z-50">
+      {loading && <FullscreenLoader/>}
       <div className="px-6 py-4 flex justify-between items-center">
         <Link to="/" className="w-30 h-18 bg-white flex items-center justify-center rounded-lg cursor-pointer overflow-hidden">
           <img src={logo} alt="Logo" className="w-full h-full object-contain" />

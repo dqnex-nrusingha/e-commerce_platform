@@ -20,6 +20,8 @@ import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
 import UserLayout from "./Components/User/UserLayout";
 import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
+// import FullscreenLoader from "./Components/Loader/FullscreenLoader";
+
 
 
 
@@ -50,6 +52,7 @@ const App = () => {
             <Route path="/contact-us" element={<ContactUs/>} />
             <Route path="/paymentmethod" element={<PaymentMethod/>} />
             <Route path="/checkout" element={<CheckoutPage/>} />
+            {/* <Route path="/Loader" element={<FullscreenLoader/>} /> */}
           </Route>
           {/* admin routes  */}
           <Route path="/admin" element={<AdminLayout/>}>

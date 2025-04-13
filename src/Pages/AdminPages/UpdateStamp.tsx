@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useParams, useNavigate } from "react-router-dom";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 interface StampForm {
   _id?: string;
@@ -168,6 +169,7 @@ const UpdateStamp: React.FC = () => {
     }
 
     try {
+      setIsLoading(true)
       const formData = new FormData();
       
       // Only append changed fields
@@ -218,14 +220,14 @@ const UpdateStamp: React.FC = () => {
       navigate("/admin/stamps");
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Failed to update stamp");
+    }finally{
+      setIsLoading(false);
     }
   };
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
+      <FullscreenLoader/>
     );
   }
 

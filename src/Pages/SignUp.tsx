@@ -4,6 +4,7 @@ import { useUserRegisterMutation } from "../Redux/Api/userApi";
 import { toast } from 'react-toastify';
 import { useSelector } from "react-redux";
 import { RootState } from "../Redux/Store";
+import FullscreenLoader from "../Components/Loader/FullscreenLoader";
 
 const SignUp = () => {
   const [userRegister, { isLoading, error }] = useUserRegisterMutation();
@@ -45,6 +46,7 @@ const SignUp = () => {
   return (
     !user ? <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
       <div className="w-full max-w-md space-y-6 rounded-lg bg-white p-6 shadow-lg">
+        {isLoading && <FullscreenLoader/>}
         <h2 className="text-center text-2xl font-bold text-blue-600">Create Account</h2>
         
         <form className="space-y-4" onSubmit={handleSubmit}>

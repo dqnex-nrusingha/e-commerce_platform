@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { setUser } from "../Redux/Reducer/userSlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../Redux/Store";
+import FullscreenLoader from "../Components/Loader/FullscreenLoader";
 
 const Login = () => {
   const [userLogin, { isLoading, error }] = useUserLoginMutation();
@@ -40,6 +41,7 @@ const Login = () => {
   return (
     !user ? <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
     <div className="w-full max-w-md space-y-6 rounded-lg bg-white p-6 shadow-lg">
+      {isLoading && <FullscreenLoader/>}
       <h2 className="text-center text-2xl font-bold text-gray-700">Login</h2>
 
       <form className="space-y-4" onSubmit={handleSubmit}>
