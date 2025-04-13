@@ -11,7 +11,8 @@ interface StampForm {
   price: number;
   stock: number;
   active: boolean;
-  images: ({ publicUrl: string; publicId: string }|File)[];
+  beginDate: string; // New field
+  images: ({ publicUrl: string; publicId: string } | File)[];
 }
 
 const UpdateStamp: React.FC = () => {
@@ -23,6 +24,7 @@ const UpdateStamp: React.FC = () => {
     price: 0,
     stock: 0,
     active: true,
+    beginDate: "",
     images: [],
   });
 
@@ -37,7 +39,7 @@ const UpdateStamp: React.FC = () => {
         const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/getstamp/${id}`, {
           withCredentials: true,
         });
-        
+
         const stamp = res.data.stamp;
         const initialData = {
           name: stamp.name,
@@ -45,9 +47,10 @@ const UpdateStamp: React.FC = () => {
           price: stamp.price,
           stock: stamp.stock,
           active: stamp.active,
+          beginDate: stamp.beginDate?.slice(0, 10) || "", // Format to yyyy-mm-dd
           images: stamp.images,
         };
-        
+
         setForm(initialData);
         setInitialFormData(initialData);
         setExistingImages(stamp.images);
@@ -62,18 +65,18 @@ const UpdateStamp: React.FC = () => {
     fetchStampData();
   }, [id, navigate]);
 
-  // Check if form data has changed
   const hasFormChanged = () => {
     if (!initialFormData) return false;
-    
+
     return (
       form.name !== initialFormData.name ||
       form.description !== initialFormData.description ||
       form.price !== initialFormData.price ||
       form.stock !== initialFormData.stock ||
       form.active !== initialFormData.active ||
-      form.images.some(img => img instanceof File) || // Check if new images were added
-      existingImages.length !== initialFormData.images.length // Check if existing images were removed
+      form.beginDate !== initialFormData.beginDate ||
+      form.images.some(img => img instanceof File) ||
+      existingImages.length !== initialFormData.images.length
     );
   };
 
@@ -92,7 +95,7 @@ const UpdateStamp: React.FC = () => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const files = Array.from(e.target.files);
-      
+
       const validFiles = files.filter(file => {
         if (!file.type.startsWith('image/')) {
           toast.error(`File ${file.name} is not an image`);
@@ -117,17 +120,15 @@ const UpdateStamp: React.FC = () => {
 
   const removeImage = (index: number, isExisting: boolean) => {
     if (isExisting) {
-      // Remove existing image
       setExistingImages(prev => prev.filter((_, i) => i !== index));
     } else {
-      // Remove newly uploaded file
       const newFiles = [...form.images];
       const removedFile = newFiles.splice(index - existingImages.length, 1)[0];
-      
+
       if (removedFile instanceof File) {
         URL.revokeObjectURL(previewImages[index]);
       }
-      
+
       setForm(prev => ({ ...prev, images: newFiles }));
       setPreviewImages(prev => prev.filter((_, i) => i !== index));
     }
@@ -141,68 +142,56 @@ const UpdateStamp: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!hasFormChanged()) {
       toast.info("No changes detected");
       return;
     }
-    
+
     if (form.price <= 0) {
       toast.error("Price must be greater than 0");
       return;
     }
-    
+
     if (form.stock < 0) {
       toast.error("Stock cannot be negative");
       return;
     }
 
     if (previewImages.length > 1) {
-      toast.error("only one image is allowed");
+      toast.error("Only one image is allowed");
       return;
     }
-    
-    // Check if at least one image remains (either existing or new)
+
     if (existingImages.length === 0 && form.images.every(img => !(img instanceof File))) {
       toast.error("Please upload at least one image");
       return;
     }
 
     try {
-      setIsLoading(true)
+      setIsLoading(true);
       const formData = new FormData();
-      
-      // Only append changed fields
+
       if (form.name !== initialFormData?.name) formData.append("name", form.name);
       if (form.description !== initialFormData?.description) formData.append("description", form.description);
       if (form.price !== initialFormData?.price) formData.append("price", form.price.toString());
       if (form.stock !== initialFormData?.stock) formData.append("stock", form.stock.toString());
       if (form.active !== initialFormData?.active) formData.append("active", form.active.toString());
-      
-      // Handle images - only send new files that were added
+      if (form.beginDate !== initialFormData?.beginDate) formData.append("beginDate", form.beginDate);
+
       const newImageFiles = form.images.filter(img => img instanceof File) as File[];
       newImageFiles.forEach(file => {
         formData.append("newImages", file);
       });
 
-      // Calculate which existing images were removed
-      const initialImageIds =initialFormData?.images?.flatMap((img) =>isUploadedImage(img) ? [img.publicId] : []) || [];
+      const initialImageIds = initialFormData?.images?.flatMap((img) => isUploadedImage(img) ? [img.publicId] : []) || [];
 
-      const removedImageIds = initialImageIds.filter(id => 
+      const removedImageIds = initialImageIds.filter(id =>
         !existingImages.some(img => img.publicId === id)
       );
 
-      
-
-      // Only send removed image IDs to backend
       if (removedImageIds.length > 0) {
         formData.append("removedImages", JSON.stringify(removedImageIds));
-      }
-
-      // Debug log
-      console.log("FormData contents:");
-      for (const [key, value] of formData.entries()) {
-        console.log(key, value);
       }
 
       await axios.put(
@@ -215,61 +204,54 @@ const UpdateStamp: React.FC = () => {
           withCredentials: true,
         }
       );
-      
+
       toast.success("Stamp updated successfully!");
       navigate("/admin/stamps");
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Failed to update stamp");
-    }finally{
+    } finally {
       setIsLoading(false);
     }
   };
 
-  if (isLoading) {
-    return (
-      <FullscreenLoader/>
-    );
-  }
+  if (isLoading) return <FullscreenLoader />;
 
   return (
     <div className="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow-md">
       <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Update Stamp</h2>
       <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-            Stamp Name
-          </label>
+        {/* Name */}
+        <div>
+          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Stamp Name</label>
           <input
             id="name"
             name="name"
             type="text"
             value={form.name}
             onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md"
             required
           />
         </div>
 
+        {/* Description */}
         <div>
-          <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
-            Description
-          </label>
+          <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">Description</label>
           <textarea
             id="description"
             name="description"
             value={form.description}
             onChange={handleChange}
             rows={4}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md"
             required
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Price, Stock, BeginDate */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-1">
-              Price ($)
-            </label>
+            <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
             <input
               id="price"
               name="price"
@@ -278,15 +260,12 @@ const UpdateStamp: React.FC = () => {
               step="0.01"
               value={form.price === 0 ? "" : form.price}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border rounded-md"
               required
             />
           </div>
-
           <div>
-            <label htmlFor="stock" className="block text-sm font-medium text-gray-700 mb-1">
-              Stock Quantity
-            </label>
+            <label htmlFor="stock" className="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
             <input
               id="stock"
               name="stock"
@@ -294,12 +273,25 @@ const UpdateStamp: React.FC = () => {
               min="0"
               value={form.stock === 0 ? "" : form.stock}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border rounded-md"
+              required
+            />
+          </div>
+          <div>
+            <label htmlFor="beginDate" className="block text-sm font-medium text-gray-700 mb-1">Begin Date</label>
+            <input
+              id="beginDate"
+              name="beginDate"
+              type="date"
+              value={form.beginDate}
+              onChange={handleChange}
+              className="w-full px-4 py-2 border rounded-md"
               required
             />
           </div>
         </div>
 
+        {/* Status Toggle and Images Section remains unchanged... */}
         <div className="flex items-center">
           <span className="text-sm font-medium text-gray-700 mr-3">Status:</span>
           <button
@@ -380,19 +372,8 @@ const UpdateStamp: React.FC = () => {
         )}
 
         <div className="flex justify-end space-x-4">
-          <button
-            type="button"
-            onClick={() => navigate("/admin/stamps")}
-            className="px-6 py-3 bg-gray-300 text-gray-700 font-medium rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            className="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
-          >
-            Update Stamp
-          </button>
+          <button type="button" onClick={() => navigate("/admin/stamps")} className="px-6 py-3 bg-gray-300 rounded-md">Cancel</button>
+          <button type="submit" className="px-6 py-3 bg-blue-600 text-white rounded-md">Update Stamp</button>
         </div>
       </form>
     </div>

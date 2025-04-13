@@ -27,7 +27,7 @@ const AllStamp = () => {
 
   const formatDate = (isoString: string) => {
     const date = new Date(isoString);
-    return date.toLocaleString(); // You can customize format if needed
+    return date.toLocaleString();
   };
 
   return (
@@ -36,42 +36,22 @@ const AllStamp = () => {
       <table className="min-w-full divide-y divide-gray-200 text-sm md:text-base">
         <thead className="bg-gray-50">
           <tr>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Image
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Name
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Description
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Price
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Stock
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Status
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Created
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Updated
-            </th>
-            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">
-              Actions
-            </th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Image</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Name</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Description</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Price</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Begin Date</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">End Date</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Created</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Updated</th>
+            <th className="px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
           {stamps?.map((stamp) => (
-            <tr
-              key={stamp._id}
-              className="hover:bg-gray-50 transition-colors"
-            >
-              {/* Image */}
+            <tr key={stamp._id} className="hover:bg-gray-50 transition-colors">
               <td className="px-4 py-3 whitespace-nowrap">
                 {stamp.images?.[0]?.publicUrl ? (
                   <img
@@ -85,42 +65,26 @@ const AllStamp = () => {
                   </div>
                 )}
               </td>
-
-              {/* Name */}
               <td className="px-4 py-3 whitespace-nowrap font-medium">
                 {stamp.name.length > 10 ? stamp.name.substring(0,9)+"..." : stamp.name}
               </td>
-
-              {/* Description */}
               <td className="px-4 py-3 max-w-xs line-clamp-2 text-gray-500">
-              {stamp.description.length > 10 ? stamp.description.substring(0,9)+"..." : stamp.description}
+                {stamp.description.length > 10 ? stamp.description.substring(0,9)+"..." : stamp.description}
               </td>
-
-              {/* Price */}
               <td className="px-4 py-3 font-semibold text-gray-900">
                 ${stamp.price.toFixed(2)}
               </td>
-
-              {/* Stock */}
               <td className="px-4 py-3 whitespace-nowrap">
-                <span
-                  className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                    stamp.stock > 0
-                      ? "bg-green-100 text-green-800"
-                      : "bg-red-100 text-red-800"
-                  }`}
-                >
+                <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                    stamp.stock > 0 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                  }`}>
                   {stamp.stock} {stamp.stock === 1 ? "item" : "items"}
                 </span>
               </td>
-
-              {/* Status */}
               <td className="px-4 py-3 whitespace-nowrap">
                 <button
                   className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${
-                    stamp.active
-                      ? "bg-green-100 text-green-800"
-                      : "bg-red-100 text-red-800"
+                    stamp.active ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
                   }`}
                   onClick={() => {
                     console.log("Toggle status for:", stamp._id);
@@ -135,12 +99,22 @@ const AllStamp = () => {
                 </button>
               </td>
 
-              {/* Created Date */}
+              {/* Begin Date */}
+              <td className="px-4 py-3 whitespace-nowrap text-gray-500">
+                {stamp.beginDate ? formatDate(stamp.beginDate) : "—"}
+              </td>
+
+              {/* End Date */}
+              <td className="px-4 py-3 whitespace-nowrap text-gray-500">
+                {stamp.endDate ? formatDate(stamp.endDate) : "—"}
+              </td>
+
+              {/* Created */}
               <td className="px-4 py-3 whitespace-nowrap text-gray-500">
                 {formatDate(stamp.createdAt as string)}
               </td>
 
-              {/* Updated Date */}
+              {/* Updated */}
               <td className="px-4 py-3 whitespace-nowrap text-gray-500">
                 {formatDate(stamp.updatedAt as string)}
               </td>
@@ -174,7 +148,6 @@ const AllStamp = () => {
                         toast.error("Failed to delete stamp");
                       }
                     }}
-                    
                   >
                     <FiTrash2 className="h-5 w-5" />
                   </button>
@@ -185,7 +158,6 @@ const AllStamp = () => {
         </tbody>
       </table>
 
-      {/* Mobile Note */}
       <p className="text-xs text-gray-400 p-3 md:hidden">
         Scroll sideways to view full table on mobile →
       </p>
@@ -194,3 +166,4 @@ const AllStamp = () => {
 };
 
 export default AllStamp;
+

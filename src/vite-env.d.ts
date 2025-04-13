@@ -45,23 +45,27 @@ interface StampForm {
   price: number;
   stock: number;
   images: File[];
+  beginDate: string;
 }
 
 
 interface Stamp {
-    _id: string;
-    name: string;
-    description: string;
-    price: number;
-    stock: number;
-    active:boolean;
-    images: Array<{
-      publicUrl: string;
-      publicId: string;
-    }>;
-    createdAt?: string;
-    updatedAt?: string;
-  }
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  stock: number;
+  active: boolean;
+  images: Array<{
+    publicUrl: string;
+    publicId: string;
+  }>;
+  beginDate: string; 
+  endDate: string;   
+  createdAt?: string;
+  updatedAt?: string;
+}
+
   
   type StampResponse = {
     success: boolean;
