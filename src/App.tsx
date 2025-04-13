@@ -13,7 +13,7 @@ import SignUp from "./Pages/SignUp";
 import Login from "./Pages/Login";
 import { useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
-import { setUser } from "./Redux/Reducer/userSlice";
+import { setLoading, setUser } from "./Redux/Reducer/userSlice";
 import AddStamp from "./Pages/AddStamp";
 import AdminDashboard from "./Components/Admin/AdminDashboard";
 import AdminLayout from "./Components/Admin/AdminLayout";
@@ -27,6 +27,7 @@ import CancelPage from "./Pages/CancelPage";
 
 
 const App = () => {
+  setLoading(true);
   const dispatch = useDispatch();
   const { data } = useUserInfoQuery();
   useEffect(() => {
@@ -34,6 +35,7 @@ const App = () => {
       dispatch(setUser(data.user));  // Dispatch only when data is available
     }
   }, [data, dispatch]);
+  setLoading(false)
   return (
     <CartProvider>
       <BrowserRouter>
