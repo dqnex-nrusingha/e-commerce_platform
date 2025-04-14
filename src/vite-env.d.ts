@@ -50,6 +50,7 @@ interface StampForm {
 
 
 interface Stamp {
+  category: any;
   _id: string;
   name: string;
   description: string;

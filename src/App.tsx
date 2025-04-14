@@ -27,15 +27,17 @@ import CancelPage from "./Pages/CancelPage";
 
 
 const App = () => {
-  setLoading(true);
   const dispatch = useDispatch();
-  const { data } = useUserInfoQuery();
+  const { data,isError } = useUserInfoQuery();
   useEffect(() => {
     if (data) {
       dispatch(setUser(data.user));  // Dispatch only when data is available
     }
-  }, [data, dispatch]);
-  setLoading(false)
+
+    if(isError)
+      dispatch(setLoading(false));
+  }, [data, dispatch,isError]);
+  
   return (
     <CartProvider>
       <BrowserRouter>

@@ -21,7 +21,11 @@ export const userApi = createApi({
     UserInfo:build.query<RegisterResponse,void>({
       query: () => "/api/v1/user/info"
     }),
+    userAllStamps: build.query<StampResponse, void>({
+      query: () => "/api/v1/user/allproducts",
+      keepUnusedDataFor: 0, // disable cache for this query
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery } = userApi;
