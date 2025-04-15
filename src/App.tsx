@@ -22,6 +22,7 @@ import UserLayout from "./Components/User/UserLayout";
 import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
 import SuccessPage from "./Pages/SuccessPage";
 import CancelPage from "./Pages/CancelPage";
+import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
 
 
 
@@ -64,6 +65,7 @@ const App = () => {
             <Route path="dashboard" element={<AdminDashboard/>}/>
             <Route path="addstamp" element={<AddStamp/>}/>
             <Route path="stamps" element={<AllStamp/>}/>
+            <Route path="updatewave" element={<PhotoUploadForm/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
             
           </Route> 

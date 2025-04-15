@@ -25,7 +25,10 @@ export const userApi = createApi({
       query: () => "/api/v1/user/allproducts",
       keepUnusedDataFor: 0, // disable cache for this query
     }),
+    getWaveImg: build.query<UploadPhotoResponse, void>({
+      query: () => "/api/v1/user/waveimg",
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery } = userApi;

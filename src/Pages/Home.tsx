@@ -156,12 +156,15 @@
 // export default Home;
 
 import React, { useState } from "react";
-import { banner, img10, img7, img8, img9} from "../assets/image"; // Import the top image
+import { img10, img7, img8, img9} from "../assets/image"; // Import the top image
 import StampCarousel from "./StampCarousel";
 import WaveAnimation from "../Components/WaveAnimation/WaveAnimation";
+import { useGetWaveImgQuery } from "../Redux/Api/userApi";
 
 const Home: React.FC = () => {
   const [email, setEmail] = useState("");
+
+  const {data} = useGetWaveImgQuery();
 
   const handleSubscribe = () => {
     if (!email) {
@@ -188,7 +191,7 @@ const Home: React.FC = () => {
     <div className="flex flex-col items-center w-full min-h-screen bg-white text-red-700 text-center px-6 py-8">
       {/* WaveAnimation Section */}
       <div className="relative w-full overflow-hidden">
-        <WaveAnimation imageUrl={banner} /> {/* Pass the local image URL */}
+        <WaveAnimation imageUrl={data?.wave[0].url as string} /> {/* Pass the local image URL */}
       </div>
 
       {/* Header Section */}
@@ -290,7 +293,7 @@ const Home: React.FC = () => {
             className="rounded-lg lg:text-lg text-xs font-serif bg-blue-800 text-white px-6 py-3 cursor-pointer hover:bg-gray-700 transition"
             onClick={handleSubscribe}
           >
-            Subscribe
+            Subscribe Now
           </button>
         </div>
       </div>

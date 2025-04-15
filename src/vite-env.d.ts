@@ -86,3 +86,14 @@ interface StampState {
   success: boolean;
   error?: string;
 }
+
+type UploadPhotoResponse = {
+  success: boolean;
+  wave: {
+    _id: string;
+    publicId: string;
+    url: string;
+    createdAt: string; // ISO date string
+    __v: number;
+  }[];
+};
