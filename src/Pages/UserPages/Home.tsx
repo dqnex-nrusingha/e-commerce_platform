@@ -156,10 +156,10 @@
 // export default Home;
 
 import React, { useState } from "react";
-import { img10, img7, img8, img9} from "../assets/image"; // Import the top image
+import { img10, img7, img8, img9} from "../../assets/image"; // Import the top image
 import StampCarousel from "./StampCarousel";
-import WaveAnimation from "../Components/WaveAnimation/WaveAnimation";
-import { useGetWaveImgQuery } from "../Redux/Api/userApi";
+import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
+import { useGetWaveImgQuery } from "../../Redux/Api/userApi";
 
 const Home: React.FC = () => {
   const [email, setEmail] = useState("");

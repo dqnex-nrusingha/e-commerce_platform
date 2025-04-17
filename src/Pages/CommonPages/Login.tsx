@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useUserLoginMutation } from "../Redux/Api/userApi";
+import { useUserLoginMutation } from "../../Redux/Api/userApi";
 import { toast } from 'react-toastify';
 import { useDispatch } from "react-redux";
-import { setUser } from "../Redux/Reducer/userSlice";
+import { setUser } from "../../Redux/Reducer/userSlice";
 import { useSelector } from "react-redux";
-import { RootState } from "../Redux/Store";
-import FullscreenLoader from "../Components/Loader/FullscreenLoader";
+import { RootState } from "../../Redux/Store";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const Login = () => {
   const [userLogin, { isLoading, error }] = useUserLoginMutation();

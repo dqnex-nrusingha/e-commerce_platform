@@ -85,7 +85,7 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { useUserAllStampsQuery } from "../Redux/Api/userApi";
+import { useUserAllStampsQuery } from "../../Redux/Api/userApi";
 
 const RetailSales: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");

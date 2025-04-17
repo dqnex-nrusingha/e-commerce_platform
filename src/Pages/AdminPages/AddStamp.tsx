@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import FullscreenLoader from "../Components/Loader/FullscreenLoader";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 
 const AddStamp: React.FC = () => {
@@ -81,10 +81,6 @@ const AddStamp: React.FC = () => {
       return;
     }
 
-    if (form.images.length > 1) {
-      toast.error("Only one file is allowed");
-      return;
-    }
 
     if (!form.beginDate) {
       toast.error("Begin Date is required");

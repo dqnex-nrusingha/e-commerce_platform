@@ -1,28 +1,29 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./Pages/Home";
-import AboutUs from "./Pages/AboutUs";
-import RetailSales from "./Pages/RetailSales";
-import Cart from "./Pages/Cart";
-import ProductDetail from "./Pages/ProductDetail";
-import { CartProvider } from "./Pages/CartContext";
-import ContactUs from "./Pages/ContactUs";
+import Home from "./Pages/UserPages/Home";
+import AboutUs from "./Pages/UserPages/AboutUs";
+import RetailSales from "./Pages/UserPages/RetailSales";
+import Cart from "./Pages/UserPages/Cart";
+import ProductDetail from "./Pages/UserPages/ProductDetail";
+import { CartProvider } from "./Pages/UserPages/CartContext";
+import ContactUs from "./Pages/UserPages/ContactUs";
 import { useEffect } from "react";
-import PaymentMethod from "./Pages/PaymentMethod";
-import CheckoutPage from "./Pages/CheckoutPage";
-import SignUp from "./Pages/SignUp";
-import Login from "./Pages/Login";
+import PaymentMethod from "./Pages/UserPages/PaymentMethod";
+import CheckoutPage from "./Pages/UserPages/CheckoutPage";
+import Login from "./Pages/CommonPages/Login";
+import SignUp from "./Pages/CommonPages/SignUp";
 import { useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { setLoading, setUser } from "./Redux/Reducer/userSlice";
-import AddStamp from "./Pages/AddStamp";
+import AddStamp from "./Pages/AdminPages/AddStamp";
 import AdminDashboard from "./Components/Admin/AdminDashboard";
 import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
 import UserLayout from "./Components/User/UserLayout";
 import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
-import SuccessPage from "./Pages/SuccessPage";
-import CancelPage from "./Pages/CancelPage";
+import SuccessPage from "./Pages/UserPages/SuccessPage";
+import CancelPage from "./Pages/UserPages/CancelPage";
 import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
+
 
 
 

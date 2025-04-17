@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import ReCAPTCHA from 'react-google-recaptcha';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook, faInstagram, faTwitter } from "@fortawesome/free-brands-svg-icons";
-import { contactus } from "../assets/image";
+import { contactus } from "../../assets/image";
 
 const ContactUs: React.FC = () => {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });

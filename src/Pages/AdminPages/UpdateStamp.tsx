@@ -158,10 +158,6 @@ const UpdateStamp: React.FC = () => {
       return;
     }
 
-    if (previewImages.length > 1) {
-      toast.error("Only one image is allowed");
-      return;
-    }
 
     if (existingImages.length === 0 && form.images.every(img => !(img instanceof File))) {
       toast.error("Please upload at least one image");

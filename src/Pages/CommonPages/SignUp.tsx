@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useUserRegisterMutation } from "../Redux/Api/userApi";
+import { useUserRegisterMutation } from "../../Redux/Api/userApi";
 import { toast } from 'react-toastify';
 import { useSelector } from "react-redux";
-import { RootState } from "../Redux/Store";
-import FullscreenLoader from "../Components/Loader/FullscreenLoader";
+import { RootState } from "../../Redux/Store";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const SignUp = () => {
   const [userRegister, { isLoading, error }] = useUserRegisterMutation();

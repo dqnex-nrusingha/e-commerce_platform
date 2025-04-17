@@ -234,7 +234,7 @@ import type React from "react"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Lock } from "lucide-react"
-import { createCheckoutSession } from "../services/stripe"
+import { createCheckoutSession } from "../../services/stripe"
 
 const CheckoutPage: React.FC = () => {
   const navigate = useNavigate()

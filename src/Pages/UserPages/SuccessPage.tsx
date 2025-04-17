@@ -7,7 +7,7 @@ import type React from "react"
 import { useEffect, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { CheckCircle, ArrowRight } from "lucide-react"
-import { retrieveCheckoutSession } from "../services/stripe"
+import { retrieveCheckoutSession } from "../../services/stripe"
 
 interface PaymentDetails {
   id: string
