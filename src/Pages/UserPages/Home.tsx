@@ -290,7 +290,7 @@ const Home: React.FC = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
           <button
-            className="rounded-lg lg:text-lg text-xs font-serif bg-blue-800 text-white px-6 py-3 cursor-pointer hover:bg-gray-700 transition"
+            className="rounded-lg lg:text-lg text-xs font-serif bg-blue-800 text-white   cursor-pointer hover:bg-gray-700 transition"
             onClick={handleSubscribe}
           >
             Subscribe Now

@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { Menu, ShoppingCart, UserCircle } from "lucide-react";
-import { useCart } from "../../Pages/UserPages/CartContext";
 import { logo } from "../../assets/image";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../Redux/Store";
@@ -16,11 +15,13 @@ const Header: React.FC = () => {
   const location = useLocation();
   const menuRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
-  const { cart } = useCart();
+  // const { cart } = useCart();
   const {user,loading} = useSelector<RootState,UserState>((state) => state.userSlice);
   const dispatch = useDispatch();
 
-  const cartCount = cart.reduce((total: any, item: { quantity: any }) => total + item.quantity, 0);
+  const {cart} = useSelector<RootState,CartState>(state=>state.cartSlice)
+  console.log(cart)
+  const cartCount = cart ? cart?.items.reduce((total: any, item: { quantity: any }) => total + item.quantity, 0) : 0;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

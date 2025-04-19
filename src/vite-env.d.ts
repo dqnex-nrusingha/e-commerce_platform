@@ -75,6 +75,7 @@ interface Stamp {
   };
   
   type SingleStampResponse = {
+    stamps(stamps: any): unknown;
     success: boolean;
     stamp: Stamp;
   };
@@ -97,3 +98,47 @@ type UploadPhotoResponse = {
     __v: number;
   }[];
 };
+
+
+interface OrderItem {
+  stamp: string;
+  quantity: number;
+  _id: string;
+}
+
+
+
+interface CartStampImage {
+  publicId: string;
+  publicUrl: string;
+  _id: string;
+}
+
+interface CartStamp {
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  stock: number;
+  images: CartStampImage[];
+}
+
+interface CartItem {
+  stamp: CartStamp;
+  quantity: number;
+  _id: string;
+}
+
+interface CartData {
+  _id: string;
+  user: string;
+  items: CartItem[];
+  totalPrice: number;
+}
+
+
+interface CartState {
+  success: boolean;
+  cart: CartData | null;
+  loading: boolean;
+}

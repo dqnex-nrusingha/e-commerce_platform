@@ -28,7 +28,27 @@ export const userApi = createApi({
     getWaveImg: build.query<UploadPhotoResponse, void>({
       query: () => "/api/v1/user/waveimg",
     }),
+    addToCart:build.mutation<CartData,{stampId:string, quantity:number}>({
+      query: (data) => ({
+      url: "/api/v1/user/cartmanagment",
+      method: 'POST',
+      body: data,
+      }),
+    }),
+    userCartItem: build.query<CartData, void>({
+      query: () => "/api/v1/user/getcartitem",
+    }),
+    UpdateCartItem:build.mutation<CartData,{stampId:string, delta:number}>({
+      query: (data) => ({
+      url: "/api/v1/user/updatecart",
+      method: 'POST',
+      body: data,
+      }),
+    }),
+    removeCartItem: build.mutation<CartData, string>({
+      query: (id) => `/api/v1/user/removeitem/${id}`,
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation } = userApi;

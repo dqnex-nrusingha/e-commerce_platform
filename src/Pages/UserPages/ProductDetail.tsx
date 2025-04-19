@@ -9,17 +9,22 @@ import {
   FiChevronLeft,
 } from "react-icons/fi";
 import { motion } from "framer-motion";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useAddToCartMutation } from "../../Redux/Api/userApi";
+import { useDispatch } from "react-redux";
+import { addToCartAction } from "../../Redux/Reducer/cartSlice";
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { data, isLoading, isError } = useSingleStampsQuery(id || "");
   const stamp = data?.stamp;
   const navigate = useNavigate();
+  const [addToCart] = useAddToCartMutation();
+  const dispatch = useDispatch();
 
   if (isLoading)
     return (
@@ -47,8 +52,12 @@ const ProductDetail: React.FC = () => {
       </div>
     );
 
-  const handleAddToCart = () => {
-    console.log(id);
+  const handleAddToCart = async() => {
+    const res = await addToCart({stampId:id as string,quantity:1})
+    if(res.data){
+      dispatch(addToCartAction(res.data as CartData));
+      toast.success(`${data.stamp.name} is added to cart`);
+    }
   };
 
   const settings = {

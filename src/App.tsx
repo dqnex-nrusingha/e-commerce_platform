@@ -11,7 +11,7 @@ import PaymentMethod from "./Pages/UserPages/PaymentMethod";
 import CheckoutPage from "./Pages/UserPages/CheckoutPage";
 import Login from "./Pages/CommonPages/Login";
 import SignUp from "./Pages/CommonPages/SignUp";
-import { useUserInfoQuery } from "./Redux/Api/userApi";
+import { useUserCartItemQuery, useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { setLoading, setUser } from "./Redux/Reducer/userSlice";
 import AddStamp from "./Pages/AdminPages/AddStamp";
@@ -23,6 +23,7 @@ import UpdateStamp from "./Pages/AdminPages/UpdateStamp";
 import SuccessPage from "./Pages/UserPages/SuccessPage";
 import CancelPage from "./Pages/UserPages/CancelPage";
 import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
+import { addToCartAction, setCartLording } from "./Redux/Reducer/cartSlice";
 
 
 
@@ -31,14 +32,23 @@ import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
 const App = () => {
   const dispatch = useDispatch();
   const { data,isError } = useUserInfoQuery();
+  const {data:cartData,isError:ie} = useUserCartItemQuery();
   useEffect(() => {
     if (data) {
       dispatch(setUser(data.user));  // Dispatch only when data is available
     }
 
+    if(cartData){
+      dispatch(addToCartAction(cartData));
+    }
+
     if(isError)
       dispatch(setLoading(false));
-  }, [data, dispatch,isError]);
+
+    if(ie){
+      dispatch(setCartLording(false));
+    }
+  }, [data, dispatch,isError,cartData]);
   
   return (
     <CartProvider>
@@ -78,3 +88,4 @@ const App = () => {
 };
 
 export default App;
+

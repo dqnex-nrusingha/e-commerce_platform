@@ -169,16 +169,17 @@ const StampCarousel: React.FC<StampCarouselProps> = ({ stampCategories }) => {
         {stampCategories.map((stamp, index) => (
           <div
             key={index}
-            className={`bg-blue-800 rounded-lg shadow-lg overflow-hidden text-amber-50 text-center p-4 transition-transform duration-300 ${
-              hoveredIndex === index ? "scale-110" : "scale-100"
-            }`}
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
+            className={`bg-blue-800 rounded-lg shadow-lg overflow-hidden text-amber-50 text-center p-4  duration-300 `}
+           
           >
             <img
               src={stamp.image}
               alt={stamp.name}
-              className="w-3xl h-40 object-contain rounded-md"
+              className={`w-3xl h-40 object-contain rounded-md transition-transform ${
+              hoveredIndex === index ? "scale-110" : "scale-100"
+            }`}
+            onMouseEnter={() => setHoveredIndex(index)}
+            onMouseLeave={() => setHoveredIndex(null)}
             />
             <h3 className="text-[10px] md:text-sm lg:text-lg font-semibold mt-3">
               {stamp.name}

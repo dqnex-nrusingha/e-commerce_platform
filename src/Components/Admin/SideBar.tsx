@@ -15,7 +15,6 @@ const SideBar: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth < 1024);
 
-  // Handle screen resizing
   useEffect(() => {
     const handleResize = () => {
       const isNowMobile = window.innerWidth < 1024;
@@ -24,12 +23,11 @@ const SideBar: React.FC = () => {
     };
 
     window.addEventListener('resize', handleResize);
-    handleResize(); // initialize on mount
+    handleResize();
 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Handle clicking outside of sidebar on mobile
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const sidebar = document.getElementById('sidebar');
@@ -51,7 +49,6 @@ const SideBar: React.FC = () => {
 
   return (
     <>
-      {/* Mobile Burger Button */}
       {isMobile && (
         <button
           id="burger-button"
@@ -62,7 +59,6 @@ const SideBar: React.FC = () => {
         </button>
       )}
 
-      {/* Sidebar */}
       <div
         id="sidebar"
         className={`fixed min-w-[260px] lg:relative z-30 w-64 min-h-screen bg-gray-800 text-white overflow-y-auto transition-all duration-300 ease-in-out
@@ -80,7 +76,6 @@ const SideBar: React.FC = () => {
         </div>
 
         <nav className="p-4">
-          {/* Dashboard Home */}
           <NavLink
             to="/admin/dashboard"
             onClick={() => isMobile && setIsOpen(false)}
@@ -94,24 +89,53 @@ const SideBar: React.FC = () => {
             Dashboard
           </NavLink>
 
-          {/* Stamp Management Section */}
           <div className="mb-6">
             <h2 className="text-sm uppercase font-semibold text-gray-400 mb-2 px-3">
               Stamp Management
             </h2>
 
-            <NavLink
-              to="/admin/addstamp"
-              onClick={() => isMobile && setIsOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center p-3 rounded-lg mb-1 transition-colors ${
-                  isActive ? 'bg-blue-600' : 'hover:bg-gray-700'
-                }`
-              }
-            >
-              <FiPlus className="mr-3" />
-              Add New Stamp
-            </NavLink>
+            {/* Add Dropdown */}
+            <div className="mb-2">
+              <div className="flex items-center p-3 rounded-lg hover:bg-gray-700 cursor-pointer group relative">
+                <FiPlus className="mr-3" />
+                <span className="group-hover:text-white font-medium">Stamp</span>
+              </div>
+              <div className="ml-8 mt-1 space-y-1">
+                <NavLink
+                  to="/admin/addstamp"
+                  onClick={() => isMobile && setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `block p-2 rounded-md transition-colors text-sm ${
+                      isActive ? 'bg-blue-600' : 'hover:bg-gray-700'
+                    }`
+                  }
+                >
+                  New Stamp
+                </NavLink>
+                <NavLink
+                  to="/admin/updatewave"
+                  onClick={() => isMobile && setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `block p-2 rounded-md transition-colors text-sm ${
+                      isActive ? 'bg-blue-600' : 'hover:bg-gray-700'
+                    }`
+                  }
+                >
+                  Banner
+                </NavLink>
+                <NavLink
+                  to="/admin/addcarousel"
+                  onClick={() => isMobile && setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `block p-2 rounded-md transition-colors text-sm ${
+                      isActive ? 'bg-blue-600' : 'hover:bg-gray-700'
+                    }`
+                  }
+                >
+                  Carousel
+                </NavLink>
+              </div>
+            </div>
 
             <NavLink
               to="/admin/stamps"
@@ -127,7 +151,6 @@ const SideBar: React.FC = () => {
             </NavLink>
           </div>
 
-          {/* User Management Section */}
           <div className="mb-6">
             <h2 className="text-sm uppercase font-semibold text-gray-400 mb-2 px-3">
               User Management
@@ -146,7 +169,6 @@ const SideBar: React.FC = () => {
             </NavLink>
           </div>
 
-          {/* Settings */}
           <NavLink
             to="/admin/settings"
             onClick={() => isMobile && setIsOpen(false)}
@@ -162,7 +184,6 @@ const SideBar: React.FC = () => {
         </nav>
       </div>
 
-      {/* Overlay for mobile */}
       {isMobile && isOpen && (
         <div
           className="fixed inset-0 bg-[rgba(0,0,0,0.1)] bg-opacity-50 z-20 lg:hidden"
