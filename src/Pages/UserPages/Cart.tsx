@@ -1,21 +1,22 @@
 import React, { useState } from "react";
-import { useCart } from "./CartContext";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../Redux/Store";
 import { useDispatch } from "react-redux";
-import { useUpdateCartItemMutation,useRemoveCartItemMutation } from "../../Redux/Api/userApi";
+import { useUpdateCartItemMutation,useRemoveCartItemMutation, useRemoveAllCartItemMutation } from "../../Redux/Api/userApi";
 import { addToCartAction } from "../../Redux/Reducer/cartSlice";
+import { toast } from "react-toastify";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const Cart: React.FC = () => {
-  const { clearCart } = useCart();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [shippingOption, setShippingOption] = useState<string>("");
   const [shippingCost, setShippingCost] = useState<number>(0);
   const [shippingError, setShippingError] = useState<string>("");
-  const [UpdateCartItem] = useUpdateCartItemMutation();
-  const [removeCartItem] = useRemoveCartItemMutation();
+  const [UpdateCartItem,{isLoading:l1}] = useUpdateCartItemMutation();
+  const [removeCartItem,{isLoading:l2}] = useRemoveCartItemMutation();
+  const [removeAllCartItem,{isLoading:l3}] = useRemoveAllCartItemMutation();
 
   const { cart } = useSelector<RootState,CartState>((state) => state.cartSlice);
 
@@ -53,12 +54,13 @@ const Cart: React.FC = () => {
     <div className="flex flex-col min-h-screen bg-gray-100 p-4 sm:p-8">
       <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Shopping Cart</h1>
 
-      {cart?.items.length === 0 ? (
+      {(cart?.items.length === 0 || cart?.items == null) ? (
         <div className="text-center">
           <p className="text-gray-600">Your cart is empty.</p>
         </div>
       ) : (
         <div>
+          {( l1 || l2 || l3 ) && <FullscreenLoader/>}
           {cart?.items.map((item) => (
             <div key={item._id} className="mb-4 p-4 bg-white shadow-md rounded-lg flex items-center space-x-4">
               <img
@@ -79,6 +81,11 @@ const Cart: React.FC = () => {
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:-1});
                       if(stamp.data)
                         dispatch(addToCartAction(stamp.data!));
+                        
+                       if (stamp.error) {
+                            const errorMessage = (stamp.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
+                            toast.error(errorMessage);
+                          }
                     }}
                   >
                     -
@@ -88,8 +95,15 @@ const Cart: React.FC = () => {
                     className="px-3 py-1 border border-gray-500 rounded hover:bg-gray-200"
                     onClick={async()=>{
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:1});
-                      if(stamp.data)
+                      if(stamp.data){
                         dispatch(addToCartAction(stamp.data!));
+                      }
+
+
+                      if (stamp.error) {
+                        const errorMessage = (stamp.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
+                        toast.error(errorMessage);
+                      }
                     }}
                   >
                     +
@@ -101,7 +115,15 @@ const Cart: React.FC = () => {
                 className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
                 onClick={async () => {
                   const stamp = await removeCartItem(item.stamp._id);
-                  dispatch(addToCartAction(stamp.data!));
+                  if(stamp.data){
+                    dispatch(addToCartAction(stamp.data!));
+                    toast.success(`${item.stamp.name} is removed from cart`);
+                  }
+
+                  if (stamp.error) {
+                    const errorMessage = (stamp.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
+                    toast.error(errorMessage);
+                  }
                 }}
               >
                 Remove
@@ -145,7 +167,17 @@ const Cart: React.FC = () => {
               </button>
               <button
                 className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
-                onClick={clearCart}
+                onClick={async()=>{
+                  const res = await removeAllCartItem(cart?._id as string);
+                  if(res.data){
+                    dispatch(addToCartAction(null));
+                  }
+
+                  if (res.error) {
+                    const errorMessage = (res.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
+                    toast.error(errorMessage);
+                  }
+                }}
               >
                 Clear Cart
               </button>

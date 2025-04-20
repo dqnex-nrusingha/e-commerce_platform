@@ -24,6 +24,8 @@ import SuccessPage from "./Pages/UserPages/SuccessPage";
 import CancelPage from "./Pages/UserPages/CancelPage";
 import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
 import { addToCartAction, setCartLording } from "./Redux/Reducer/cartSlice";
+import AddCarousel from "./Pages/AdminPages/AddCarousel";
+import AllCarousel from "./Pages/AdminPages/AllCarousel";
 
 
 
@@ -76,9 +78,10 @@ const App = () => {
             <Route path="dashboard" element={<AdminDashboard/>}/>
             <Route path="addstamp" element={<AddStamp/>}/>
             <Route path="stamps" element={<AllStamp/>}/>
+            <Route path="carousels" element={<AllCarousel/>}/>
             <Route path="updatewave" element={<PhotoUploadForm/>}/>
+            <Route path="addcarousel" element={<AddCarousel/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
-            
           </Route> 
         </Routes>
         </div>

@@ -22,13 +22,24 @@ export const adminApi = createApi({
         method: 'DELETE',
       }),
     }),
+    getAllCarousels: build.query<{Carousels:Carousel[]},void>({
+      query: () => `api/v1/admin/getallcarousel`,
+    }),
+    deleteCarousel: build.mutation({
+      query: (id) => ({
+        url: `api/v1/admin/deletecarousel/${id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 export const {
   useAllStampsQuery,
   useDeleteStampMutation,
-  useSingleStampsQuery
+  useSingleStampsQuery,
+  useGetAllCarouselsQuery,
+  useDeleteCarouselMutation
 } = adminApi;
 
 export default adminApi;

@@ -17,13 +17,14 @@ import "slick-carousel/slick/slick-theme.css";
 import { useAddToCartMutation } from "../../Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { addToCartAction } from "../../Redux/Reducer/cartSlice";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { data, isLoading, isError } = useSingleStampsQuery(id || "");
   const stamp = data?.stamp;
   const navigate = useNavigate();
-  const [addToCart] = useAddToCartMutation();
+  const [addToCart,{isLoading:load}] = useAddToCartMutation();
   const dispatch = useDispatch();
 
   if (isLoading)
@@ -58,6 +59,11 @@ const ProductDetail: React.FC = () => {
       dispatch(addToCartAction(res.data as CartData));
       toast.success(`${data.stamp.name} is added to cart`);
     }
+
+    if (res.error) {
+      const errorMessage = (res.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
+      toast.error(errorMessage);
+    }
   };
 
   const settings = {
@@ -74,7 +80,7 @@ const ProductDetail: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-6 px-4 sm:px-6 lg:px-8">
       <ToastContainer />
-
+      {load && <FullscreenLoader/>}
       <div className="max-w-6xl mx-auto">
         {/* Back button */}
         <button

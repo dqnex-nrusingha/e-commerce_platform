@@ -86,13 +86,9 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-interface Stamp {
-  name: string;
-  image: string;
-}
 
 interface StampCarouselProps {
-  stampCategories: Stamp[];
+  stampCategories: Carousel[] ;
 }
 
 // Custom Arrow Components with Blue Background
@@ -166,14 +162,14 @@ const StampCarousel: React.FC<StampCarouselProps> = ({ stampCategories }) => {
   return (
     <div className="w-full mx-auto mt-10 px-4 relative">
       <Slider {...settings}>
-        {stampCategories.map((stamp, index) => (
+        {stampCategories?.map((stamp, index) => (
           <div
             key={index}
             className={`bg-blue-800 rounded-lg shadow-lg overflow-hidden text-amber-50 text-center p-4  duration-300 `}
            
           >
             <img
-              src={stamp.image}
+              src={stamp.images[0].publicUrl}
               alt={stamp.name}
               className={`w-3xl h-40 object-contain rounded-md transition-transform ${
               hoveredIndex === index ? "scale-110" : "scale-100"

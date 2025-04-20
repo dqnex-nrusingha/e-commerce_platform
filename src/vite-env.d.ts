@@ -142,3 +142,9 @@ interface CartState {
   cart: CartData | null;
   loading: boolean;
 }
+
+interface Carousel {
+  _id: string;
+  name: string;
+  images: { publicUrl: string }[];
+}

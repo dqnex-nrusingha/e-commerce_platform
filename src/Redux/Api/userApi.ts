@@ -48,7 +48,10 @@ export const userApi = createApi({
     removeCartItem: build.mutation<CartData, string>({
       query: (id) => `/api/v1/user/removeitem/${id}`,
     }),
+    removeAllCartItem: build.mutation<{cart:null}, string>({
+      query: (id) => `/api/v1/user/removeAllitem/${id}`,
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation } = userApi;

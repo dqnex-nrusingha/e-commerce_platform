@@ -11,7 +11,7 @@ const cartSlice = createSlice({
     name: "cartSlice",
     initialState,
     reducers: {
-        addToCartAction:(state,action:PayloadAction<CartData>)=>{
+        addToCartAction:(state,action:PayloadAction<CartData | null>)=>{
             state.cart = action.payload;
             state.loading = false;
             state.success = true;

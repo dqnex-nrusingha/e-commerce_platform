@@ -20,7 +20,6 @@ const Header: React.FC = () => {
   const dispatch = useDispatch();
 
   const {cart} = useSelector<RootState,CartState>(state=>state.cartSlice)
-  console.log(cart)
   const cartCount = cart ? cart?.items.reduce((total: any, item: { quantity: any }) => total + item.quantity, 0) : 0;
 
   useEffect(() => {

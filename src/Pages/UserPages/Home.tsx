@@ -160,11 +160,12 @@ import { img10, img7, img8, img9} from "../../assets/image"; // Import the top i
 import StampCarousel from "./StampCarousel";
 import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
 import { useGetWaveImgQuery } from "../../Redux/Api/userApi";
+import { useGetAllCarouselsQuery } from "../../Redux/Api/adminApi";
 
 const Home: React.FC = () => {
   const [email, setEmail] = useState("");
-
   const {data} = useGetWaveImgQuery();
+  const {data:stampCategories} = useGetAllCarouselsQuery();
 
   const handleSubscribe = () => {
     if (!email) {
@@ -175,17 +176,17 @@ const Home: React.FC = () => {
     setEmail(""); // Clear input field after subscribing
   };
 
-  const stampCategories = [
-    { name: "Imperial", image: img9 },
-    { name: "USSR ", image: img7 },
+  // const stampCategories = [
+  //   { name: "Imperial", image: img9 },
+  //   { name: "USSR ", image: img7 },
     
    
    
-    { name: "RSFSR ", image: img8 },
-    { name: "Airmail", image: img10 },
+  //   { name: "RSFSR ", image: img8 },
+  //   { name: "Airmail", image: img10 },
     
     
-  ];
+  // ];
 
   return (
     <div className="flex flex-col items-center w-full min-h-screen bg-white text-red-700 text-center px-6 py-8">
@@ -271,7 +272,7 @@ const Home: React.FC = () => {
       {/* Stamp Categories Section */}
       <h2 className="text-2xl font-bold text-blue-800 mt-10">Displaying Different Stamp Categories</h2>
       <div className="w-full px-[10%] text-sm">
-        <StampCarousel stampCategories={stampCategories} />
+        <StampCarousel stampCategories={stampCategories?.Carousels!} />
       </div>
 
       {/* Subscription Section */}
