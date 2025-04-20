@@ -156,7 +156,6 @@
 // export default Home;
 
 import React, { useState } from "react";
-import { img10, img7, img8, img9} from "../../assets/image"; // Import the top image
 import StampCarousel from "./StampCarousel";
 import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
 import { useGetWaveImgQuery } from "../../Redux/Api/userApi";
@@ -175,18 +174,6 @@ const Home: React.FC = () => {
     alert(`Subscribed with: ${email}`);
     setEmail(""); // Clear input field after subscribing
   };
-
-  // const stampCategories = [
-  //   { name: "Imperial", image: img9 },
-  //   { name: "USSR ", image: img7 },
-    
-   
-   
-  //   { name: "RSFSR ", image: img8 },
-  //   { name: "Airmail", image: img10 },
-    
-    
-  // ];
 
   return (
     <div className="flex flex-col items-center w-full min-h-screen bg-white text-red-700 text-center px-6 py-8">
