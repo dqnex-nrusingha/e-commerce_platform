@@ -26,6 +26,7 @@ import PhotoUploadForm from "./Pages/AdminPages/PhotoUploadForm";
 import { addToCartAction, setCartLording } from "./Redux/Reducer/cartSlice";
 import AddCarousel from "./Pages/AdminPages/AddCarousel";
 import AllCarousel from "./Pages/AdminPages/AllCarousel";
+import UpdateCarousel from "./Pages/AdminPages/UpdateCarousel";
 
 
 
@@ -82,6 +83,7 @@ const App = () => {
             <Route path="updatewave" element={<PhotoUploadForm/>}/>
             <Route path="addcarousel" element={<AddCarousel/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
+            <Route path="carouselimage/:id" element={<UpdateCarousel/>}/>
           </Route> 
         </Routes>
         </div>

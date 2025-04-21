@@ -272,13 +272,13 @@ const Home: React.FC = () => {
         {/* Input & Button */}
         <div className="flex md:gap-4 bg-white px-4 py-3 items-center rounded-xl w-full lg:w-3/5 justify-between">
           <input
-            className="bg-transparent text-gray-100 font-semibold lg:text-lg text-sm px-4 py-2 outline-none w-full placeholder-red-800"
+            className="bg-transparent font-semibold lg:text-lg text-sm px-4 py-2 outline-none w-full placeholder-red-800"
             placeholder="Email@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
           <button
-            className="rounded-lg text-sm md:text-base font-serif bg-blue-800 text-white cursor-pointer hover:bg-gray-700 transition px-3 py-1.5"
+            className="rounded-lg text-sm md:text-base font-serif bg-blue-800 text-white cursor-pointer hover:bg-gray-700 transition px-3 py-1.5 whitespace-nowrap"
             onClick={handleSubscribe}
           >
             Subscribe Now

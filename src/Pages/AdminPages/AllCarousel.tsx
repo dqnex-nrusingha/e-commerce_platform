@@ -65,7 +65,7 @@ const AllCarousel = () => {
               <td className="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
                 <div className="flex space-x-3">
                   <Link
-                    to={`/admin/carousel/${carousel._id}`}
+                    to={`/admin/carouselimage/${carousel._id}`}
                     className="text-blue-600 hover:text-blue-900 p-1 rounded-md hover:bg-blue-50 transition-colors"
                   >
                     <FiEdit2 className="h-5 w-5" />
