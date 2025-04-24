@@ -17,6 +17,7 @@ const Cart: React.FC = () => {
   const [UpdateCartItem,{isLoading:l1}] = useUpdateCartItemMutation();
   const [removeCartItem,{isLoading:l2}] = useRemoveCartItemMutation();
   const [removeAllCartItem,{isLoading:l3}] = useRemoveAllCartItemMutation();
+  const [clickedButton,setClickedButton] = useState<string>("");
 
   const { cart } = useSelector<RootState,CartState>((state) => state.cartSlice);
 
@@ -60,7 +61,7 @@ const Cart: React.FC = () => {
         </div>
       ) : (
         <div>
-          {( l1 || l2 || l3 ) && <FullscreenLoader/>}
+          {( l2 || l3 ) && <FullscreenLoader/>}
           {cart?.items.map((item) => (
             <div key={item._id} className="mb-4 p-4 bg-white shadow-md rounded-lg flex items-center space-x-4">
               <img
@@ -78,6 +79,7 @@ const Cart: React.FC = () => {
                   <button
                     className="px-3 py-1 border border-gray-500 rounded hover:bg-gray-200"
                     onClick={async()=>{
+                      setClickedButton(item.stamp._id);
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:-1});
                       if(stamp.data)
                         dispatch(addToCartAction(stamp.data!));
@@ -90,10 +92,11 @@ const Cart: React.FC = () => {
                   >
                     -
                   </button>
-                  <span className="text-lg">{item.quantity}</span>
+                  {(l1 && (clickedButton == item.stamp._id)) ? <TinyLoader/> : <span className="text-lg">{item.quantity}</span>}
                   <button
                     className="px-3 py-1 border border-gray-500 rounded hover:bg-gray-200"
                     onClick={async()=>{
+                      setClickedButton(item.stamp._id);
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:1});
                       if(stamp.data){
                         dispatch(addToCartAction(stamp.data!));
@@ -199,3 +202,8 @@ const Cart: React.FC = () => {
 };
 
 export default Cart;
+
+
+const TinyLoader = () => (
+  <div className="w-3 h-3 border-[2px] border-t-transparent border-r-blue-500 border-b-transparent border-l-blue-500 rounded-full animate-spin"></div>
+);
