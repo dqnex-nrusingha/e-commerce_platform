@@ -158,21 +158,29 @@
 import React, { useState } from "react";
 import StampCarousel from "./StampCarousel";
 import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
-import { useGetWaveImgQuery } from "../../Redux/Api/userApi";
+import { useGetWaveImgQuery, useSubscribeMailServiceMutation } from "../../Redux/Api/userApi";
 import { useGetAllCarouselsQuery } from "../../Redux/Api/adminApi";
+import { toast } from "react-toastify";
 
 const Home: React.FC = () => {
   const [email, setEmail] = useState("");
   const {data} = useGetWaveImgQuery();
   const {data:stampCategories} = useGetAllCarouselsQuery();
+  const [subscribeMailService] = useSubscribeMailServiceMutation();
 
-  const handleSubscribe = () => {
+  const handleSubscribe = async () => {
     if (!email) {
       alert("Please enter a valid email address!");
       return;
     }
-    alert(`Subscribed with: ${email}`);
-    setEmail(""); // Clear input field after subscribing
+
+    try {
+      const res = await subscribeMailService({email});
+      toast.success(res.data?.message)
+      setEmail(""); 
+    } catch (error) {
+      console.log(error)
+    }
   };
 
   return (
