@@ -31,6 +31,16 @@ export const adminApi = createApi({
         method: "DELETE",
       }),
     }),
+    getAllSubscribers: build.query<SubscriberResponse,void>({
+      query: () => `api/v1/admin/getallsubscribers`,
+    }),
+    sendMailToSubscribers: build.mutation<{ success:boolean, message:string },{selectedSubscribers:string[],subject:string,message:string}>({
+      query: (data) => ({
+        url: `api/v1/admin/sendmailtosubscribers`,
+        method: "POST",
+        body:data
+      }),
+    }),
   }),
 });
 
@@ -39,7 +49,9 @@ export const {
   useDeleteStampMutation,
   useSingleStampsQuery,
   useGetAllCarouselsQuery,
-  useDeleteCarouselMutation
+  useDeleteCarouselMutation,
+  useGetAllSubscribersQuery,
+  useSendMailToSubscribersMutation
 } = adminApi;
 
 export default adminApi;

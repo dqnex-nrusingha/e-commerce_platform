@@ -148,3 +148,19 @@ interface Carousel {
   name: string;
   images: { publicUrl: string }[];
 }
+
+
+interface SubscriberResponse {
+  success: boolean;
+  subscribers: Subscriber[];
+}
+
+interface Subscriber {
+  _id: string;
+  user: User;
+  subscribedEmail: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+

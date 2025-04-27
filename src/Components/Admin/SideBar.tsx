@@ -168,7 +168,7 @@ const SideBar: React.FC = () => {
               User Management
             </h2>
             <NavLink
-              to="/admin/users"
+              to="/admin/EmailCampaign"
               onClick={() => isMobile && setIsOpen(false)}
               className={({ isActive }) =>
                 `flex items-center p-3 rounded-lg mb-1 transition-colors ${
