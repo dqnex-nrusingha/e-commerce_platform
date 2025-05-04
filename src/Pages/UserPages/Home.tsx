@@ -220,36 +220,38 @@ const Home: React.FC = () => {
 
           {/* eBay Sales Announcement */}
           <p className="text-lg text-center md:text-left font-medium">
-            Most of our sales take place on{" "}
-            <a
-              // href="https://ebay.com"
+            Most of our sales take place on eBay 
+            {/* Most of our sales take place on{" "} */}
+            {/* <a
+              href="https://ebay.com"
               target="_blank"
               rel="noopener noreferrer"
-              className=" rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
+              className=" rounded-lg px-3 py-1 text-black font-bold inline-block"
             >
               eBay
-            </a>, where we organize two exclusive sales events every month. These sales feature carefully selected stamps and postal artifacts for collectors of all levels.
+            </a> */}
+            , where we organize two exclusive sales events every month. These sales feature carefully selected stamps and postal artifacts for collectors of all levels.
           </p>
         </div>
 
         <p className="mt-2 font-medium">
-          Follow our{" "}
+          Follow our
           <a
             href="https://www.ebay.com/sch/i.html?_ipg=300&_sop=1&rt=nc&_ssn=agstamp"
-            target="_blank"
+            // target="_blank"
             rel="noopener noreferrer"
-            className="   px-3 py-1 text-blue-700 font-bold inline-block"
-          >
-            eBay link
-          </a>{" "}
+            className=" px-3 py-1 text-black font-bold inline-block underline"
+          > 
+          eBay link
+          </a>
           to view current offerings.
         </p>
 
         <p className="mt-2 font-medium">
-          For sale announcements, contact us via{" "}
+          For sale announcements, contact us via
           <a
             href="mailto:info@example.com"
-            className="  rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
+            className="  rounded-lg px-3 py-1 text-black font-bold inline-block underline"
           >
             email
           </a>.
@@ -262,7 +264,7 @@ const Home: React.FC = () => {
         For inquiries, sales announcements, or specific stamp requests, feel free to reach out to us via{" "}
         <a
           href="/contact-us"
-          className=" rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
+          className=" rounded-lg px-3 py-1 text-black font-bold inline-block underline"
         >
           Contact Us
         </a>. We are always happy to assist fellow collectors!
