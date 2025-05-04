@@ -46,6 +46,7 @@ interface StampForm {
   stock: number;
   images: File[];
   beginDate: string;
+  categories: string;
 }
 
 
@@ -65,6 +66,7 @@ interface Stamp {
   endDate: string;   
   createdAt?: string;
   updatedAt?: string;
+  categories: string;
 }
 
   

@@ -20,6 +20,7 @@ const Cart: React.FC = () => {
   const [clickedButton,setClickedButton] = useState<string>("");
 
   const { cart } = useSelector<RootState,CartState>((state) => state.cartSlice);
+  console.dir(cart);
 
   // Calculate subtotal
   const subtotal = cart ? cart?.items.reduce((sum: number, item: any) => sum + item.stamp.price * item.quantity,0) : 0 ;
@@ -94,7 +95,8 @@ const Cart: React.FC = () => {
                   </button>
                   {(l1 && (clickedButton == item.stamp._id)) ? <TinyLoader/> : <span className="text-lg">{item.quantity}</span>}
                   <button
-                    className="px-3 py-1 border border-gray-500 rounded hover:bg-gray-200"
+                    className="px-3 py-1 border border-gray-500 rounded hover:bg-gray-200 disabled:bg-gray-300"
+                    disabled = {item.quantity == item.stamp.stock}
                     onClick={async()=>{
                       setClickedButton(item.stamp._id);
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:1});

@@ -157,7 +157,7 @@
 
 import React, { useState } from "react";
 import StampCarousel from "./StampCarousel";
-import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
+// import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
 import { useGetWaveImgQuery, useSubscribeMailServiceMutation } from "../../Redux/Api/userApi";
 import { useGetAllCarouselsQuery } from "../../Redux/Api/adminApi";
 import { toast } from "react-toastify";
@@ -184,11 +184,15 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full min-h-screen bg-white text-red-700 text-center px-6 py-8">
+    <div className="flex flex-col items-center w-full min-h-screen bg-white text-black text-center px-6 py-8">
       {/* WaveAnimation Section */}
-      <div className="relative w-full overflow-hidden">
-        <WaveAnimation imageUrl={data?.wave[0].url as string} /> {/* Pass the local image URL */}
+      {/* <div className="relative w-full overflow-hidden">
+        <WaveAnimation imageUrl={data?.wave[0].url as string} /> 
+      </div> */}
+      <div className="relative w-full overflow-hidden bg-gray-100">
+        <img src={data?.wave[0].url as string} alt="Wave" className="w-full h-96 object-cover rounded-xl" />
       </div>
+
 
       {/* Header Section */}
       <header className="w-full flex flex-col items-center text-center mt-0">
@@ -218,10 +222,10 @@ const Home: React.FC = () => {
           <p className="text-lg text-center md:text-left font-medium">
             Most of our sales take place on{" "}
             <a
-              href="https://ebay.com"
+              // href="https://ebay.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
+              className=" rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
             >
               eBay
             </a>, where we organize two exclusive sales events every month. These sales feature carefully selected stamps and postal artifacts for collectors of all levels.
@@ -231,10 +235,10 @@ const Home: React.FC = () => {
         <p className="mt-2 font-medium">
           Follow our{" "}
           <a
-            href="https://ebay.com"
+            href="https://www.ebay.com/sch/i.html?_ipg=300&_sop=1&rt=nc&_ssn=agstamp"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
+            className="   px-3 py-1 text-blue-700 font-bold inline-block"
           >
             eBay link
           </a>{" "}
@@ -245,7 +249,7 @@ const Home: React.FC = () => {
           For sale announcements, contact us via{" "}
           <a
             href="mailto:info@example.com"
-            className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 underline inline-block"
+            className="  rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
           >
             email
           </a>.
@@ -258,7 +262,7 @@ const Home: React.FC = () => {
         For inquiries, sales announcements, or specific stamp requests, feel free to reach out to us via{" "}
         <a
           href="/contact-us"
-          className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
+          className=" rounded-lg px-3 py-1 text-blue-700 font-bold inline-block"
         >
           Contact Us
         </a>. We are always happy to assist fellow collectors!
@@ -280,7 +284,7 @@ const Home: React.FC = () => {
         {/* Input & Button */}
         <div className="flex md:gap-4 bg-white px-4 py-3 items-center rounded-xl w-full lg:w-3/5 justify-between">
           <input
-            className="bg-transparent font-semibold lg:text-lg text-sm px-4 py-2 outline-none w-full placeholder-red-800"
+            className="bg-transparent font-semibold lg:text-lg text-sm px-4 py-2 outline-none w-full placeholder-black"
             placeholder="Email@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}

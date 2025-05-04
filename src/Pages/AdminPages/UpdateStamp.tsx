@@ -11,8 +11,9 @@ interface StampForm {
   price: number;
   stock: number;
   active: boolean;
-  beginDate: string; // New field
-  images: ({ publicUrl: string; publicId: string } | File)[];
+  beginDate: string;
+  images: ({ publicUrl: string; publicId: string } | File)[]; 
+  category: string; // New category field
 }
 
 const UpdateStamp: React.FC = () => {
@@ -26,21 +27,33 @@ const UpdateStamp: React.FC = () => {
     active: true,
     beginDate: "",
     images: [],
+    category: "", // Default value for category
   });
 
+  const [categories, setCategories] = useState<string[]>([]); // State for categories
   const [previewImages, setPreviewImages] = useState<string[]>([]);
   const [existingImages, setExistingImages] = useState<{ publicUrl: string; publicId: string }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [initialFormData, setInitialFormData] = useState<StampForm | null>(null);
 
   useEffect(() => {
-    const fetchStampData = async () => {
+    const fetchData = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/getstamp/${id}`, {
-          withCredentials: true,
-        });
+        const [stampRes] = await Promise.all([
+          axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/v1/admin/getstamp/${id}`, {
+            withCredentials: true,
+          }),
+        ]);
 
-        const stamp = res.data.stamp;
+        const stamp = stampRes.data.stamp;
+        const categories = [
+          "Russia 1858-1918",
+          "Russia 1919-1941",
+          "Russia 1941-2000",
+          "Russia Airmails",
+          "Russia Semi-postal",
+        ] // Assuming an array of category names
+
         const initialData = {
           name: stamp.name,
           description: stamp.description,
@@ -49,9 +62,11 @@ const UpdateStamp: React.FC = () => {
           active: stamp.active,
           beginDate: stamp.beginDate?.slice(0, 10) || "", // Format to yyyy-mm-dd
           images: stamp.images,
+          category: stamp.category || categories[0], // Default to first category if none provided
         };
 
         setForm(initialData);
+        setCategories(categories); // Set categories
         setInitialFormData(initialData);
         setExistingImages(stamp.images);
         setPreviewImages(stamp.images.map((img: any) => img.publicUrl));
@@ -62,7 +77,7 @@ const UpdateStamp: React.FC = () => {
       }
     };
 
-    fetchStampData();
+    fetchData();
   }, [id, navigate]);
 
   const hasFormChanged = () => {
@@ -75,12 +90,13 @@ const UpdateStamp: React.FC = () => {
       form.stock !== initialFormData.stock ||
       form.active !== initialFormData.active ||
       form.beginDate !== initialFormData.beginDate ||
+      form.category !== initialFormData.category ||
       form.images.some(img => img instanceof File) ||
       existingImages.length !== initialFormData.images.length
     );
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({
       ...prev,
@@ -158,7 +174,6 @@ const UpdateStamp: React.FC = () => {
       return;
     }
 
-
     if (existingImages.length === 0 && form.images.every(img => !(img instanceof File))) {
       toast.error("Please upload at least one image");
       return;
@@ -174,6 +189,7 @@ const UpdateStamp: React.FC = () => {
       if (form.stock !== initialFormData?.stock) formData.append("stock", form.stock.toString());
       if (form.active !== initialFormData?.active) formData.append("active", form.active.toString());
       if (form.beginDate !== initialFormData?.beginDate) formData.append("beginDate", form.beginDate);
+      if (form.category !== initialFormData?.category) formData.append("category", form.category);
 
       const newImageFiles = form.images.filter(img => img instanceof File) as File[];
       newImageFiles.forEach(file => {
@@ -225,7 +241,7 @@ const UpdateStamp: React.FC = () => {
             type="text"
             value={form.name}
             onChange={handleChange}
-            className="w-full px-4 py-2 border rounded-md"
+            className="w-full px-4 py-2 border rounded-md shadow-sm"
             required
           />
         </div>
@@ -239,37 +255,34 @@ const UpdateStamp: React.FC = () => {
             value={form.description}
             onChange={handleChange}
             rows={4}
-            className="w-full px-4 py-2 border rounded-md"
+            className="w-full px-4 py-2 border rounded-md shadow-sm"
             required
           />
         </div>
 
         {/* Price, Stock, BeginDate */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-4">
           <div>
-            <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
+            <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-1">Price</label>
             <input
               id="price"
               name="price"
               type="number"
-              min="0.01"
-              step="0.01"
-              value={form.price === 0 ? "" : form.price}
+              value={form.price}
               onChange={handleChange}
-              className="w-full px-4 py-2 border rounded-md"
+              className="w-full px-4 py-2 border rounded-md shadow-sm"
               required
             />
           </div>
           <div>
-            <label htmlFor="stock" className="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
+            <label htmlFor="stock" className="block text-sm font-medium text-gray-700 mb-1">Stock</label>
             <input
               id="stock"
               name="stock"
               type="number"
-              min="0"
-              value={form.stock === 0 ? "" : form.stock}
+              value={form.stock}
               onChange={handleChange}
-              className="w-full px-4 py-2 border rounded-md"
+              className="w-full px-4 py-2 border rounded-md shadow-sm"
               required
             />
           </div>
@@ -281,95 +294,82 @@ const UpdateStamp: React.FC = () => {
               type="date"
               value={form.beginDate}
               onChange={handleChange}
-              className="w-full px-4 py-2 border rounded-md"
-              required
+              className="w-full px-4 py-2 border rounded-md shadow-sm"
             />
           </div>
         </div>
 
-        {/* Status Toggle and Images Section remains unchanged... */}
-        <div className="flex items-center">
-          <span className="text-sm font-medium text-gray-700 mr-3">Status:</span>
-          <button
-            type="button"
-            onClick={handleToggleActive}
-            className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${
-              form.active ? 'bg-blue-600' : 'bg-gray-200'
-            }`}
+        {/* Category */}
+        <div>
+          <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+          <select
+            id="category"
+            name="category"
+            value={form.category}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded-md shadow-sm"
+            required
           >
-            <span
-              className={`inline-block w-4 h-4 transform transition-transform rounded-full bg-white ${
-                form.active ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
-          </button>
-          <span className="ml-2 text-sm text-gray-600">
-            {form.active ? 'Active' : 'Inactive'}
-          </span>
+            {categories.map((category, index) => (
+              <option key={index} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
         </div>
 
+        {/* Images */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Images</label>
           <input
-            id="file-upload"
-            name="images"
             type="file"
+            multiple
             accept="image/*"
             onChange={handleFileChange}
-            multiple
-            className="block w-full text-sm text-gray-500
-              file:mr-4 file:py-2 file:px-4
-              file:rounded-md file:border-0
-              file:text-sm file:font-semibold
-              file:bg-blue-50 file:text-blue-700
-              hover:file:bg-blue-100"
+            className="w-full px-4 py-2 border rounded-md shadow-sm"
           />
-          <p className="mt-1 text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
+          <div className="mt-4">
+            {previewImages.map((url, index) => (
+              <div key={index} className="relative inline-block mr-4 mb-4">
+                <img src={url} alt={`preview-${index}`} className="w-32 h-32 object-cover rounded-md shadow-sm" />
+                <button
+                  type="button"
+                  onClick={() => removeImage(index, false)}
+                  className="absolute top-0 right-0 bg-red-500 text-white rounded-full px-2 py-1"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {(existingImages.length > 0 || previewImages.length > 0) && (
-          <div>
-            <h3 className="text-sm font-medium text-gray-700 mb-2">Current Images</h3>
-            <div className="flex flex-wrap gap-4">
-              {existingImages.map((img, index) => (
-                <div key={`existing-${index}`} className="relative group">
-                  <img
-                    src={img.publicUrl}
-                    alt={`Existing ${index}`}
-                    className="h-24 w-24 object-cover rounded-md border"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeImage(index, true)}
-                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    X
-                  </button>
-                </div>
-              ))}
-              {previewImages.slice(existingImages.length).map((preview, index) => (
-                <div key={`new-${index}`} className="relative group">
-                  <img
-                    src={preview}
-                    alt={`New ${index}`}
-                    className="h-24 w-24 object-cover rounded-md border"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeImage(index + existingImages.length, false)}
-                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    X
-                  </button>
-                </div>
-              ))}
-            </div>
+        {/* Active */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Active</label>
+          <div className="flex items-center">
+            <span className="text-sm mr-2">{form.active ? "Active" : "Inactive"}</span>
+            <button
+              type="button"
+              onClick={handleToggleActive}
+              className={`w-12 h-6 flex items-center rounded-full ${form.active ? "bg-green-500" : "bg-gray-300"}`}
+            >
+              <div
+                className={`w-6 h-6 bg-white rounded-full transition-transform ${form.active ? "transform translate-x-6" : ""}`}
+              />
+            </button>
           </div>
-        )}
+        </div>
 
-        <div className="flex justify-end space-x-4">
-          <button type="button" onClick={() => navigate("/admin/stamps")} className="px-6 py-3 bg-gray-300 rounded-md">Cancel</button>
-          <button type="submit" className="px-6 py-3 bg-blue-600 text-white rounded-md">Update Stamp</button>
+        {/* Submit Button */}
+        <div className="text-center">
+          <button
+            type="submit"
+            className="px-6 py-2 bg-blue-600 text-white rounded-lg shadow-md"
+            disabled={isLoading}
+          >
+            {isLoading ? "Updating..." : "Update Stamp"}
+          </button>
         </div>
       </form>
     </div>

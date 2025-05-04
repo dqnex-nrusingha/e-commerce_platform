@@ -92,17 +92,23 @@ const RetailSales: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const res = useUserAllStampsQuery();
   const products = res.data?.stamps;
+
   
   // Extract unique categories from products and add additional options
-  const baseCategories = ["All", "Option 1", "Option 2", "Option 3"];
-  const productCategories = products?.map(product => product.category) || [];
+  const baseCategories = [
+    "All",
+    "Russia 1858-1918",
+    "Russia 1919-1941",
+    "Russia 1941-2000",
+    "Russia Airmails",
+    "Russia Semi-postal",
+  ];
+  const productCategories = products?.map(product => product.categories) || [];
   const categories = [...new Set([...baseCategories, ...productCategories])];
   
   const filteredProducts = products?.filter((product) => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === "All" || 
-                          product.category === selectedCategory ||
-                          (selectedCategory.startsWith("Option") && product.category === "Special"); // Example logic for options
+    const matchesCategory = selectedCategory === "All" || product.categories === selectedCategory || (selectedCategory.startsWith("Option") && product.categories === "Special");
     return matchesSearch && matchesCategory;
   });
 

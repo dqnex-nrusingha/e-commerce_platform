@@ -102,7 +102,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear(); // Get the current year
 
   return (
-    <footer className="bg-white text-red-900 py-4 w-full mt-auto">
+    <footer className="bg-white text-black py-4 w-full mt-auto">
       <div className="flex flex-col md:flex-row justify-between items-center px-4 sm:px-6 mx-auto">
         
         {/* Left-aligned content: Image + Paragraph + Image */}

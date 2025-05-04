@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { toast } from "react-toastify";
 import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
-
 const AddStamp: React.FC = () => {
   const [form, setForm] = useState<StampForm>({
     name: "",
@@ -12,13 +11,14 @@ const AddStamp: React.FC = () => {
     stock: 0,
     images: [],
     beginDate: "",
+    categories: "",
   });
 
   const [previewImages, setPreviewImages] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({
@@ -81,9 +81,13 @@ const AddStamp: React.FC = () => {
       return;
     }
 
-
     if (!form.beginDate) {
       toast.error("Begin Date is required");
+      return;
+    }
+
+    if (!form.categories) {
+      toast.error("Please select a category");
       return;
     }
 
@@ -95,6 +99,7 @@ const AddStamp: React.FC = () => {
       formData.append("price", form.price.toString());
       formData.append("stock", form.stock.toString());
       formData.append("beginDate", form.beginDate);
+      formData.append("categories", form.categories);
       form.images.forEach((file) => formData.append("images", file));
 
       const res = await axios.post(
@@ -116,6 +121,7 @@ const AddStamp: React.FC = () => {
         stock: 0,
         images: [],
         beginDate: "",
+        categories: "",
       });
       setPreviewImages([]);
     } catch (error: any) {
@@ -218,6 +224,28 @@ const AddStamp: React.FC = () => {
               required
             />
           </div>
+        </div>
+
+        {/* Categories */}
+        <div>
+          <label htmlFor="categories" className="block text-sm font-medium text-gray-700 mb-1">
+            Category
+          </label>
+          <select
+            id="categories"
+            name="categories"
+            value={form.categories}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="">Select a category</option>
+            <option value="Russia 1858-1918">Russia 1858-1918</option>
+            <option value="Russia 1919-1941">Russia 1919-1941</option>
+            <option value="Russia 1941-2000">Russia 1941-2000</option>
+            <option value="Russia Airmails">Russia Airmails</option>
+            <option value="Russia Semi-postal">Russia Semi-postal</option>
+          </select>
         </div>
 
         {/* Image Upload */}
