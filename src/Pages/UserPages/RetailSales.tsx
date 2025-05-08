@@ -254,7 +254,7 @@ const RetailSales: React.FC = () => {
 
       scrollTimeoutRef.current = window.setTimeout(() => {
         setIsScrolling(false);
-      }, 1000);
+      }, 2000);
     };
 
     window.addEventListener("resize", handleResize);
