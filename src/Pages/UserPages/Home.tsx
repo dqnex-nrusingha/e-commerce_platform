@@ -3,7 +3,6 @@
 // import StampCarousel from "./StampCarousel";
 // import WaveAnimation from "../Components/WaveAnimation/WaveAnimation";
 
-
 // const Home: React.FC = () => {
 //   const [email, setEmail] = useState("");
 //   // const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -28,7 +27,7 @@
 //   return (
 //     <div className="flex flex-col items-center w-full min-h-screen bg-blue-500 text-white text-center px-6 py-8">
 //        {/* </div> <div className="relative w-full h-full overflow-hidden"> */}
-//        <div className="relative w-full h-80 overflow-hidden"> 
+//        <div className="relative w-full h-80 overflow-hidden">
 //           <WaveAnimation imageUrl={img6} /> {/* Pass the local image URL */}
 //         </div>
 //       {/* Header Section */}
@@ -49,19 +48,19 @@
 
 //         <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mt-4">
 //           {/* eBay Logo */}
-//           <img 
-//             src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" 
-//             alt="eBay Logo" 
+//           <img
+//             src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg"
+//             alt="eBay Logo"
 //             className="w-24 md:w-32"
 //           />
 
 //           {/* eBay Sales Announcement */}
 //           <p className="text-lg text-center md:text-left">
 //             Most of our sales take place on{" "}
-//             <a 
-//               href="https://ebay.com" 
-//               target="_blank" 
-//               rel="noopener noreferrer" 
+//             <a
+//               href="https://ebay.com"
+//               target="_blank"
+//               rel="noopener noreferrer"
 //               className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
 //             >
 //               eBay
@@ -71,10 +70,10 @@
 
 //         <p className="mt-2">
 //           Follow our{" "}
-//           <a 
-//             href="https://ebay.com" 
-//             target="_blank" 
-//             rel="noopener noreferrer" 
+//           <a
+//             href="https://ebay.com"
+//             target="_blank"
+//             rel="noopener noreferrer"
 //             className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
 //           >
 //             eBay link
@@ -84,21 +83,21 @@
 
 //         <p className="mt-2">
 //           For sale announcements, contact us via{" "}
-//           <a 
-//             href="mailto:info@example.com" 
+//           <a
+//             href="mailto:info@example.com"
 //             className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 underline inline-block"
 //           >
 //             email
 //           </a>.
-//         </p> 
+//         </p>
 //       </main>
 
 //       {/* Contact Section */}
 //       <h2 className="text-2xl font-bold text-red-300 mt-10">Contact Us</h2>
 //         <p className="text-lg font-medium max-w-3xl text-center px-4 mt-2">
 //           For inquiries, sales announcements, or specific stamp requests, feel free to reach out to us via{" "}
-//           <a 
-//             href="/contact-us" 
+//           <a
+//             href="/contact-us"
 //             className="bg-blue-700 border border-blue-400 rounded-lg px-3 py-1 text-yellow-300 font-bold inline-block"
 //           >
 //             Contact Us
@@ -109,8 +108,8 @@
 //       <h2 className="text-2xl font-bold text-red-300 mt-10">Displaying Different Stamp Categories</h2>
 //       {/* <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-4 px-4">
 //         {stampCategories.map((stamp, index) => (
-//           <div 
-//             key={index} 
+//           <div
+//             key={index}
 //             className={`bg-blue-700 rounded-lg shadow-lg overflow-hidden text-center p-4 transition-transform duration-300 ${hoveredIndex === index ? 'scale-110' : 'scale-100'}`}
 //             onMouseEnter={() => setHoveredIndex(index)}
 //             onMouseLeave={() => setHoveredIndex(null)}
@@ -155,17 +154,22 @@
 
 // export default Home;
 
+
+
 import React, { useState } from "react";
 import StampCarousel from "./StampCarousel";
 // import WaveAnimation from "../../Components/WaveAnimation/WaveAnimation";
-import { useGetWaveImgQuery, useSubscribeMailServiceMutation } from "../../Redux/Api/userApi";
+import {
+  useGetWaveImgQuery,
+  useSubscribeMailServiceMutation,
+} from "../../Redux/Api/userApi";
 import { useGetAllCarouselsQuery } from "../../Redux/Api/adminApi";
 import { toast } from "react-toastify";
 
 const Home: React.FC = () => {
   const [email, setEmail] = useState("");
-  const {data} = useGetWaveImgQuery();
-  const {data:stampCategories} = useGetAllCarouselsQuery();
+  const { data } = useGetWaveImgQuery();
+  const { data: stampCategories } = useGetAllCarouselsQuery();
   const [subscribeMailService] = useSubscribeMailServiceMutation();
 
   const handleSubscribe = async () => {
@@ -175,11 +179,11 @@ const Home: React.FC = () => {
     }
 
     try {
-      const res = await subscribeMailService({email});
-      toast.success(res.data?.message)
-      setEmail(""); 
+      const res = await subscribeMailService({ email });
+      toast.success(res.data?.message);
+      setEmail("");
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   };
 
@@ -190,25 +194,35 @@ const Home: React.FC = () => {
         <WaveAnimation imageUrl={data?.wave[0].url as string} /> 
       </div> */}
       <div className="relative w-full overflow-hidden bg-gray-100">
-        <img src={data?.wave[0].url as string} alt="Wave" className="w-full h-96 object-cover rounded-xl" />
+        <img
+          src={data?.wave[0].url as string}
+          alt="Wave"
+          className="w-full h-96 object-cover rounded-xl"
+        />
       </div>
-
 
       {/* Header Section */}
       <header className="w-full flex flex-col items-center text-center mt-0">
         <h1 className="text-4xl font-bold text-blue-800">AG STAMP</h1>
-        <p className="text-lg font-medium mt-2">Specializing in philately of Russia & Area</p>
+        <p className="text-lg font-medium mt-2">
+          Specializing in philately of Russia & Area
+        </p>
       </header>
 
       {/* Main Content */}
       <main className="flex flex-col items-center w-full max-w-3xl mt-6 text-center">
         <p className="text-lg font-medium">
-          We specialize in selling Russian stamps, including Imperial, RSFSR, USSR, Zemstvo stamps, and Postal History.
-          At AG STAMP, we are passionate about philately, specializing in the collection and sale of Russian stamps and postal history. Our inventory includes a wide range of stamps from different historical periods.
+          We specialize in selling Russian stamps, including Imperial, RSFSR,
+          USSR, Zemstvo stamps, and Postal History. At AG STAMP, we are
+          passionate about philately, specializing in the collection and sale of
+          Russian stamps and postal history. Our inventory includes a wide range
+          of stamps from different historical periods.
         </p>
 
         {/* eBay Sales Section */}
-        <h2 className="text-2xl font-bold text-blue-800 mt-10">Our Sales Platform</h2>
+        <h2 className="text-2xl font-bold text-blue-800 mt-10">
+          Our Sales Platform
+        </h2>
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mt-4">
           {/* eBay Logo */}
@@ -220,7 +234,7 @@ const Home: React.FC = () => {
 
           {/* eBay Sales Announcement */}
           <p className="text-lg text-center md:text-left font-medium">
-            Most of our sales take place on eBay 
+            Most of our sales take place on eBay
             {/* Most of our sales take place on{" "} */}
             {/* <a
               href="https://ebay.com"
@@ -230,48 +244,48 @@ const Home: React.FC = () => {
             >
               eBay
             </a> */}
-            , where we organize two exclusive sales events every month. These sales feature carefully selected stamps and postal artifacts for collectors of all levels.
+            , where we organize two exclusive sales events every month. These
+            sales feature carefully selected stamps and postal artifacts for
+            collectors of all levels.
           </p>
         </div>
 
         <p className="mt-2 font-medium">
-          Follow our
+          Follow our{" "}
           <a
             href="https://www.ebay.com/sch/i.html?_ipg=300&_sop=1&rt=nc&_ssn=agstamp"
-            // target="_blank"
             rel="noopener noreferrer"
-            className=" px-3 py-1 text-black font-bold inline-block underline"
-          > 
-          eBay link
-          </a>
+            className="text-black underline"
+          >
+            eBay link
+          </a>{" "}
           to view current offerings.
         </p>
 
         <p className="mt-2 font-medium">
-          For sale announcements, contact us via
-          <a
-            href="mailto:info@example.com"
-            className="  rounded-lg px-3 py-1 text-black font-bold inline-block underline"
-          >
+          For sale announcements, contact us via{" "}
+          <a href="mailto:info@example.com" className="text-black underline">
             email
-          </a>.
+          </a>
+          .
         </p>
       </main>
 
       {/* Contact Section */}
       <h2 className="text-2xl font-bold text-blue-800 mt-10">Contact Us</h2>
       <p className="text-lg font-medium max-w-3xl text-center px-4 mt-2">
-        For inquiries, sales announcements, or specific stamp requests, feel free to reach out to us via{" "}
-        <a
-          href="/contact-us"
-          className=" rounded-lg px-3 py-1 text-black font-bold inline-block underline"
-        >
+        For inquiries, sales announcements, or specific stamp requests, feel
+        free to reach out to us via{" "}
+        <a href="/contact-us" className="text-black underline">
           Contact Us
-        </a>. We are always happy to assist fellow collectors!
+        </a>
+        . We are always happy to assist fellow collectors!
       </p>
 
       {/* Stamp Categories Section */}
-      <h2 className="text-2xl font-bold text-blue-800 mt-10">Displaying Different Stamp Categories</h2>
+      <h2 className="text-2xl font-bold text-blue-800 mt-10">
+        Displaying Different Stamp Categories
+      </h2>
       <div className="w-full px-[10%] text-sm">
         <StampCarousel stampCategories={stampCategories?.Carousels!} />
       </div>
@@ -280,7 +294,8 @@ const Home: React.FC = () => {
       <div className="mt-16 flex flex-col md:flex-row items-center bg-blue-800 py-3 rounded-xl justify-center lg:justify-around w-full gap-4 px-4">
         {/* Subscription Text */}
         <div className="text-sm md:text-lg lg:text-xl w-full lg:w-2/5 text-center font-medium text-gray-100 leading-normal">
-          Please <span className="text-white">subscribe to our mailing list!</span>
+          Please{" "}
+          <span className="text-white">subscribe to our mailing list!</span>
         </div>
 
         {/* Input & Button */}
