@@ -487,7 +487,7 @@ const AddCarousel: React.FC = () => {
     <div className="max-w-3xl mx-auto mt-8 bg-white p-6 rounded-lg shadow-md">
       {isLoading && <FullscreenLoader />}
       <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
-        Add Carousel Image
+        Add Carousel
       </h2>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>

@@ -156,6 +156,28 @@ const AddStamp: React.FC = () => {
           />
         </div>
 
+        {/* Categories */}
+        <div>
+          <label htmlFor="categories" className="block text-sm font-medium text-gray-700 mb-1">
+            Category
+          </label>
+          <select
+            id="categories"
+            name="categories"
+            value={form.categories}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="">Select a category</option>
+            <option value="Russia 1858-1918">Russia 1858-1918</option>
+            <option value="Russia 1919-1941">Russia 1919-1941</option>
+            <option value="Russia 1941-2000">Russia 1941-2000</option>
+            <option value="Russia Airmails">Russia Airmails</option>
+            <option value="Russia Semi-postal">Russia Semi-postal</option>
+          </select>
+        </div>
+
         {/* Description */}
         <div>
           <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
@@ -227,7 +249,7 @@ const AddStamp: React.FC = () => {
         </div>
 
         {/* Categories */}
-        <div>
+        {/* <div>
           <label htmlFor="categories" className="block text-sm font-medium text-gray-700 mb-1">
             Category
           </label>
@@ -246,7 +268,7 @@ const AddStamp: React.FC = () => {
             <option value="Russia Airmails">Russia Airmails</option>
             <option value="Russia Semi-postal">Russia Semi-postal</option>
           </select>
-        </div>
+        </div> */}
 
         {/* Image Upload */}
         <div>
