@@ -452,7 +452,7 @@ const CheckoutPage: React.FC = () => {
               ) : (
                 <>
                   <Lock className="w-5 h-5 mr-2" />
-                  Pay Securely $${cartTotal.toFixed(2)}
+                  Pay Securely ${cartTotal.toFixed(2)}
                 </>
               )}
             </button>
