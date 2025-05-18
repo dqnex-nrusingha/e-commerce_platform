@@ -20,7 +20,6 @@ const Cart: React.FC = () => {
   const [clickedButton,setClickedButton] = useState<string>("");
 
   const { cart } = useSelector<RootState,CartState>((state) => state.cartSlice);
-  console.dir(cart);
 
   // Calculate subtotal
   const subtotal = cart ? cart?.items.reduce((sum: number, item: any) => sum + item.stamp.price * item.quantity,0) : 0 ;

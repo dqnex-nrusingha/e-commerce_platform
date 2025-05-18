@@ -28,7 +28,7 @@ const SuccessPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const sessionId = searchParams.get("session_id")
+    const sessionId = searchParams.get("session_id");
 
     if (!sessionId) {
       setError("No session ID found. Payment verification failed.")
@@ -38,7 +38,7 @@ const SuccessPage: React.FC = () => {
 
     const verifyPayment = async () => {
       try {
-        const session = await retrieveCheckoutSession(sessionId)
+        const {session} = await retrieveCheckoutSession(sessionId);
 
         if (session.status !== "complete") {
           setError("Payment was not completed successfully.")
