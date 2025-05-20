@@ -373,7 +373,7 @@ const Home: React.FC = () => {
       {/* Wave Image */}
       <div className="relative w-full overflow-hidden bg-gray-100 -mt-3.5">
         <img
-          src={data?.wave[0].url as string}
+          src={data?.wave[0]?.url as string || "mfkdfmdc"}
           alt="Wave"
           className="w-full h-40 sm:h-60 md:h-80 lg:h-96 object-cover rounded-xl"
         />

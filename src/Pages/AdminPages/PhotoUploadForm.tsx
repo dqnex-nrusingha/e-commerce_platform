@@ -20,10 +20,10 @@ const PhotoUpload = () => {
       return;
     }
     
-    if (selectedFile.size > 10 * 1024 * 1024) { // 5MB limit
-      setError('File size must be less than 10MB');
-      return;
-    }
+    // if (selectedFile.size > 10 * 1024 * 1024) { // 5MB limit
+    //   setError('File size must be less than 10MB');
+    //   return;
+    // }
 
     setError(null);
     setFile(selectedFile);

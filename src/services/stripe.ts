@@ -80,7 +80,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const stripeApi = createApi({
   reducerPath: 'stripeApi',
   baseQuery: fetchBaseQuery({ 
-    baseUrl: 'http://localhost:4000/api/v1',
+    baseUrl: `${import.meta.env.VITE_BACKEND_URL}/api/v1`,
     credentials: 'include',
     prepareHeaders: (headers) => {
       // Add any auth tokens if needed
