@@ -122,6 +122,7 @@ interface CartStamp {
   description: string;
   price: number;
   stock: number;
+  categories:string;
   images: CartStampImage[];
 }
 
@@ -164,5 +165,46 @@ interface Subscriber {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+interface OrderItemToDisplay {
+  name: string;
+  category: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  image: {
+    publicId: string;
+    publicUrl: string;
+    _id: string;
+  };
+  _id: string;
+}
+
+interface OrderResponse {
+  _id: string;
+  userId: string;
+  items: OrderItemToDisplay[];
+  total: number;
+  paymentStatus: string;
+  status: string;
+  stripeSessionId: string;
+  paymentIntentId: string;
+  dateOfSale: string;
+  createdAt: string;
+  updatedAt: string;
+  shippingAddress: {
+    line1: string;
+    line2: string;
+    city: string;
+    state: string;
+    country: string;
+  };
+  paymentDetails: {
+    paymentMethod: string;
+    paymentId: string;
+    amount: number;
+    currency: string;
+  };
 }
 

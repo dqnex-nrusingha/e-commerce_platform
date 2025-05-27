@@ -71,7 +71,7 @@ const AddStamp: React.FC = () => {
       return;
     }
 
-    if (form.stock < 0) {
+    if (form.stock <= 0) {
       toast.error("Stock cannot be negative");
       return;
     }

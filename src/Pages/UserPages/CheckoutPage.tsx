@@ -317,6 +317,7 @@ const CheckoutPage: React.FC = () => {
 
       const response = await createCheckoutSession({
         items: cartItems.map((item) => ({
+          mongoID:item.stamp._id,
           name: item.stamp.name,
           description: item.stamp.description || "",
           price: item.stamp.price,
@@ -335,8 +336,11 @@ const CheckoutPage: React.FC = () => {
           country: "US", // Default to US, can be made dynamic
         },
         metadata: {
-          phone: shippingAddress.phone,
-        },
+          products:JSON.stringify(cartItems.map((item) => ({
+          mongoID:item.stamp._id,
+          quantity: item.quantity,
+        }))),
+        }
       }).unwrap();
   
 

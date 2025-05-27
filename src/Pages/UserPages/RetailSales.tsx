@@ -717,7 +717,7 @@ const RetailSales: React.FC = () => {
                   <span className="text-[0.65rem] font-bold text-blue-600">
                     ${product?.price?.toFixed(2)}
                   </span>
-                  <span
+                  {/* <span
                     className={`text-[0.5rem] px-0.5 py-0.5 rounded-full ${
                       product?.stock > 0
                         ? "bg-green-100 text-green-800"
@@ -725,7 +725,7 @@ const RetailSales: React.FC = () => {
                     }`}
                   >
                     {product?.stock > 0 ? "Stock" : "Sold"}
-                  </span>
+                  </span> */}
                 </div>
                 <Link to={`/product/${product?._id}`} className="block w-full">
                   <button className="w-full py-0.5 text-[0.6rem] bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-colors">

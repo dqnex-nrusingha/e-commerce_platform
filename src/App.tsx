@@ -15,7 +15,6 @@ import { useUserCartItemQuery, useUserInfoQuery } from "./Redux/Api/userApi";
 import { useDispatch } from "react-redux";
 import { setLoading, setUser } from "./Redux/Reducer/userSlice";
 import AddStamp from "./Pages/AdminPages/AddStamp";
-import AdminDashboard from "./Components/Admin/AdminDashboard";
 import AdminLayout from "./Components/Admin/AdminLayout";
 import AllStamp from "./Pages/AdminPages/AllStamp";
 import UserLayout from "./Components/User/UserLayout";
@@ -28,11 +27,8 @@ import AddCarousel from "./Pages/AdminPages/AddCarousel";
 import AllCarousel from "./Pages/AdminPages/AllCarousel";
 import UpdateCarousel from "./Pages/AdminPages/UpdateCarousel";
 import EmailCampaign from "./Pages/AdminPages/EmailCampaign";
-
-
-
-
-
+import DashBoard from "./Pages/AdminPages/DashBoard";
+import AllOrder from "./Pages/UserPages/AllOrder";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -75,10 +71,11 @@ const App = () => {
             <Route path="/checkout" element={<CheckoutPage/>} />
             <Route path="/checkout/success" element={<SuccessPage />} />
             <Route path="/checkout/cancel" element={<CancelPage />} />
+            <Route path="/orders" element={<AllOrder />} />
           </Route>
           {/* admin routes  */}
           <Route path="/admin" element={<AdminLayout/>}>
-            <Route path="dashboard" element={<AdminDashboard/>}/>
+            <Route path="dashboard" element={<DashBoard/>} />
             <Route path="addstamp" element={<AddStamp/>}/>
             <Route path="stamps" element={<AllStamp/>}/>
             <Route path="carousels" element={<AllCarousel/>}/>

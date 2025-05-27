@@ -39,7 +39,6 @@ const SuccessPage: React.FC = () => {
     const verifyPayment = async () => {
       try {
         const {session} = await retrieveCheckoutSession(sessionId);
-
         if (session.status !== "complete") {
           setError("Payment was not completed successfully.")
           setLoading(false)

@@ -58,7 +58,10 @@ export const userApi = createApi({
         body: email,
         }),
     }),
+    userOrder: build.query<{success: boolean, orders:OrderResponse[]},void>({
+      query: () => "/api/v1/user/orders",
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation,useUserOrderQuery } = userApi;
