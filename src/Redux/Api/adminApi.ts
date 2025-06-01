@@ -41,6 +41,9 @@ export const adminApi = createApi({
         body:data
       }),
     }),
+    getAllUsersOrder: build.query<{success:boolean, orders:Order50[]},void>({
+      query: () => `api/v1/admin/usersallorders`,
+    }),
   }),
 });
 
@@ -51,7 +54,8 @@ export const {
   useGetAllCarouselsQuery,
   useDeleteCarouselMutation,
   useGetAllSubscribersQuery,
-  useSendMailToSubscribersMutation
+  useSendMailToSubscribersMutation,
+  useGetAllUsersOrderQuery
 } = adminApi;
 
 export default adminApi;

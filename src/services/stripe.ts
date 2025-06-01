@@ -49,7 +49,7 @@
 // }
 
 // // Retrieve a checkout session
-export const retrieveCheckoutSession = async (sessionId: string) => {
+export const retrieveCheckoutSession = async (sessionId: string):Promise<any> => {
   try {
     const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/v1/stripe/verify-session/${sessionId}`, {
       method: "GET",

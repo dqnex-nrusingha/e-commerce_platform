@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useUserLoginMutation } from "../../Redux/Api/userApi";
+import { useUserCartItemQuery, useUserLoginMutation } from "../../Redux/Api/userApi";
 import { toast } from 'react-toastify';
 import { useDispatch } from "react-redux";
 import { setUser } from "../../Redux/Reducer/userSlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../../Redux/Store";
 import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
+import { addToCartAction } from "../../Redux/Reducer/cartSlice";
 
 const Login = () => {
   const [userLogin, { isLoading, error }] = useUserLoginMutation();
+  const {data:cartData} = useUserCartItemQuery();
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector<RootState>(state=> state.userSlice.user) as User
@@ -22,6 +25,12 @@ const Login = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+
+  useEffect(()=>{
+    if(cartData){
+      dispatch(addToCartAction({CartData:cartData,ShippingType:""}));
+    }
+  },[cartData]);
 
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {

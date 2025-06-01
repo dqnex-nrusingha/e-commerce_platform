@@ -100,10 +100,58 @@
 // export default PaymentMethod;
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCreateCheckoutSessionMutation } from "../../services/stripe";
+import { useSelector } from "react-redux";
+import { RootState } from "../../Redux/Store";
+import { toast } from "react-toastify";
 
 const PaymentMethod: React.FC = () => {
-  const navigate = useNavigate();
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const [createCheckoutSession] = useCreateCheckoutSessionMutation();
+const { cart,ShippingType } = useSelector<RootState,CartState>((state) => state.cartSlice);
+const { user } = useSelector<RootState, UserState>((state) => state.userSlice);
+
+
+const handlePayment = async () => {
+    try {
+      const response = await createCheckoutSession({
+        items: cart?.items.map((item) => ({
+          mongoID:item.stamp._id,
+          name: item.stamp.name,
+          description: item.stamp.description || "",
+          price: item.stamp.price,
+          quantity: item.quantity,
+          images: item.stamp.images || [],
+        })),
+        customerEmail: user?.email,
+        customerName: `${user?.firstname} ${user?.lastname}`,
+        shippingType:ShippingType,
+        metadata: {
+          products:JSON.stringify(cart?.items.map((item) => ({
+          mongoID:item.stamp._id,
+          quantity: item.quantity,
+        }))),
+        }
+      }).unwrap();
+  
+
+      if (response.success && response.url) {
+        // Redirect to Stripe Checkout
+        window.location.href = response.url
+      } else {
+        throw new Error(response.message || "Failed to create checkout session")
+      }
+    } catch (error:any) {
+      if(error.data.message){
+       return toast.error(error.data.message);
+      }
+      console.error("Error creating checkout session:", error)
+      alert("There was an error processing your payment. Please try again.")
+    }
+  }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
   const [paymentMethod, setPaymentMethod] = useState<string>("");
   // const cartTotal = 100; // Replace with actual cart total fetched from context or state
 
@@ -111,12 +159,13 @@ const PaymentMethod: React.FC = () => {
     setPaymentMethod(method);
   };
 
-  const handleProceedToPayment = () => {
+  const handleProceedToPayment = async() => {
     if (paymentMethod === "paypal") {
       const paypalUrl = "https://www.paypal.com/webapps/hermes?token=5MC46650049923032&useraction=commit&wpsFlowRedirectToXorouterSkipHermesStartTime=1741790725443&flowType=WPS&mfid=1741790725214_f12051256869f";
       window.location.href = paypalUrl; // Redirects to PayPal in the same tab
     } else {
-      navigate("/checkout");
+      const res = await handlePayment();
+      console.dir(res);
     }
   };
 

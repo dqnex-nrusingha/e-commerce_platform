@@ -4,7 +4,6 @@ import AboutUs from "./Pages/UserPages/AboutUs";
 import RetailSales from "./Pages/UserPages/RetailSales";
 import Cart from "./Pages/UserPages/Cart";
 import ProductDetail from "./Pages/UserPages/ProductDetail";
-import { CartProvider } from "./Pages/UserPages/CartContext";
 import ContactUs from "./Pages/UserPages/ContactUs";
 import { useEffect } from "react";
 import PaymentMethod from "./Pages/UserPages/PaymentMethod";
@@ -29,6 +28,8 @@ import UpdateCarousel from "./Pages/AdminPages/UpdateCarousel";
 import EmailCampaign from "./Pages/AdminPages/EmailCampaign";
 import DashBoard from "./Pages/AdminPages/DashBoard";
 import AllOrder from "./Pages/UserPages/AllOrder";
+import AllUserOrder from "./Pages/AdminPages/AllUserOrder";
+
 
 const App = () => {
   const dispatch = useDispatch();
@@ -40,7 +41,7 @@ const App = () => {
     }
 
     if(cartData){
-      dispatch(addToCartAction(cartData));
+      dispatch(addToCartAction({CartData:cartData,ShippingType:""}));
     }
 
     if(isError)
@@ -52,7 +53,6 @@ const App = () => {
   }, [data, dispatch,isError,cartData]);
   
   return (
-    <CartProvider>
       <BrowserRouter>
         <div className="flex flex-col min-h-screen whitespace-normal break-words">
         <Routes>
@@ -82,13 +82,13 @@ const App = () => {
             <Route path="updatewave" element={<PhotoUploadForm/>}/>
             <Route path="addcarousel" element={<AddCarousel/>}/>
             <Route path="EmailCampaign" element={<EmailCampaign/>}/>
+            <Route path="all/orders" element={<AllUserOrder/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
             <Route path="carouselimage/:id" element={<UpdateCarousel/>}/>
           </Route> 
         </Routes>
         </div>
       </BrowserRouter>
-    </CartProvider> 
   );
 };
 

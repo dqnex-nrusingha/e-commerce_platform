@@ -19,10 +19,10 @@ const CancelPage: React.FC = () => {
           </p>
           <div className="flex flex-col space-y-3 w-full">
             <button
-              onClick={() => navigate("/checkout")}
+              onClick={() => navigate("/cart")}
               className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-lg text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" /> Return to Checkout
+              <ArrowLeft className="mr-2 h-4 w-4" /> Return to Cart
             </button>
             <button
               onClick={() => navigate("/")}

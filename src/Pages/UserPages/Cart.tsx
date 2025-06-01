@@ -18,7 +18,6 @@ const Cart: React.FC = () => {
   const [removeCartItem,{isLoading:l2}] = useRemoveCartItemMutation();
   const [removeAllCartItem,{isLoading:l3}] = useRemoveAllCartItemMutation();
   const [clickedButton,setClickedButton] = useState<string>("");
-
   const { cart } = useSelector<RootState,CartState>((state) => state.cartSlice);
 
   // Calculate subtotal
@@ -30,7 +29,7 @@ const Cart: React.FC = () => {
     const option = e.target.value;
     setShippingOption(option);
     setShippingError("");
-
+    dispatch(addToCartAction({CartData:cart!,ShippingType:option}));
     switch (option) {
       case "us":
         setShippingCost(5);
@@ -82,7 +81,7 @@ const Cart: React.FC = () => {
                       setClickedButton(item.stamp._id);
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:-1});
                       if(stamp.data)
-                        dispatch(addToCartAction(stamp.data!));
+                        dispatch(addToCartAction({CartData:stamp.data!,ShippingType:shippingOption}));
                         
                        if (stamp.error) {
                             const errorMessage = (stamp.error as { data?: { message?: string } })?.data?.message || "Something went wrong";
@@ -100,7 +99,7 @@ const Cart: React.FC = () => {
                       setClickedButton(item.stamp._id);
                       const stamp = await UpdateCartItem({stampId:item.stamp._id,delta:1});
                       if(stamp.data){
-                        dispatch(addToCartAction(stamp.data!));
+                        dispatch(addToCartAction({CartData:stamp.data!,ShippingType:shippingOption}));
                       }
 
 
@@ -120,7 +119,7 @@ const Cart: React.FC = () => {
                 onClick={async () => {
                   const stamp = await removeCartItem(item.stamp._id);
                   if(stamp.data){
-                    dispatch(addToCartAction(stamp.data!));
+                    dispatch(addToCartAction({CartData:stamp.data!,ShippingType:shippingOption}));
                     toast.success(`${item.stamp.name} is removed from cart`);
                   }
 

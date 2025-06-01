@@ -490,7 +490,7 @@ const ProductDetail: React.FC = () => {
   const handleAddToCart = async () => {
     const res = await addToCart({ stampId: id as string, quantity });
     if (res.data) {
-      dispatch(addToCartAction(res.data as CartData));
+      dispatch(addToCartAction({CartData:res.data as CartData,ShippingType:""}));
       toast.success(`${quantity} ${stamp.name} added to cart`);
     }
 

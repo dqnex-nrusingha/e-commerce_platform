@@ -144,6 +144,7 @@ interface CartState {
   success: boolean;
   cart: CartData | null;
   loading: boolean;
+  ShippingType?:string;
 }
 
 interface Carousel {
@@ -204,7 +205,50 @@ interface OrderResponse {
     paymentMethod: string;
     paymentId: string;
     amount: number;
+    amountSubtotal: number,
+    shippingCost:number,
     currency: string;
   };
 }
 
+
+
+interface OrderItem50 {
+  name: string;
+  category: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  image: {
+    publicUrl: string;
+  };
+  _id: string;
+}
+
+interface Order50 {
+  _id: string;
+  userId: string;
+  items: OrderItem50[];
+  total: number;
+  paymentStatus: string;
+  status: string;
+  dateOfSale: string;
+  paymentDetails: {
+    paymentMethod: string;
+    amount: number;
+    amountSubtotal: number;
+    shippingCost:number;
+    currency: string;
+  };
+  shippingAddress: {
+    line1: string;
+    line2: string;
+    city: string;
+    state: string;
+    country: string;
+  };
+}
+
+interface OrderTableProps {
+  orders: Order50[];
+}

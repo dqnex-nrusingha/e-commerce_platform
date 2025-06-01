@@ -106,19 +106,37 @@ const AllOrder: React.FC = () => {
                           Category: {item.category}
                         </p>
                         <p className="text-sm text-gray-500">
-                          Quantity: {item.quantity} × ${item.unitPrice}
+                          Quantity: {item.quantity} × ${item.unitPrice.toFixed(2)}
                         </p>
                       </div>
                       <div className="font-semibold text-gray-700">
-                        ${item.totalPrice}
+                        ${item.totalPrice.toFixed(2)}
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-4 text-right text-lg font-semibold text-blue-600">
-                Total: ${order.total.toFixed(2)}
+              {/* Added order summary section */}
+              <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                <div className="flex justify-between mb-1">
+                  <span className="text-gray-600">Subtotal:</span>
+                  <span className="font-medium">
+                    ${order.paymentDetails.amountSubtotal.toFixed(2)}
+                  </span>
+                </div>
+                <div className="flex justify-between mb-1">
+                  <span className="text-gray-600">Shipping:</span>
+                  <span className="font-medium">
+                    ${order.paymentDetails.shippingCost.toFixed(2)}
+                  </span>
+                </div>
+                <div className="flex justify-between mt-2 pt-2 border-t border-gray-200">
+                  <span className="text-lg font-semibold text-blue-600">Total:</span>
+                  <span className="text-lg font-semibold text-blue-600">
+                    ${order.paymentDetails.amount.toFixed(2)}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
