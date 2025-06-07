@@ -427,7 +427,7 @@
 
 // export default ProductDetail;
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSingleStampsQuery } from "../../Redux/Api/adminApi";
 import {
