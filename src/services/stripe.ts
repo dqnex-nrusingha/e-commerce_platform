@@ -56,6 +56,7 @@ export const retrieveCheckoutSession = async (sessionId: string):Promise<any> =>
       headers: {
         "Content-Type": "application/json",
       },
+      credentials:"include"
     })
 
     if (!response.ok) {

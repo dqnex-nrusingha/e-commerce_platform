@@ -243,7 +243,7 @@ const Header: React.FC = () => {
               </button>
               {isProfileOpen && (
                 <div className="absolute right-0 mt-2 w-40 bg-white border rounded-lg shadow-lg z-10">
-                  <Link to="/profile" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Profile</Link>
+                  <Link to="/orders" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Order</Link>
                   {user.role === "admin" && (
                     <Link to="/admin/dashboard" className="block px-4 py-2 text-sm hover:bg-gray-100" onClick={() => setIsProfileOpen(false)}>Admin Dashboard</Link>
                   )}

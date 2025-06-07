@@ -104,16 +104,19 @@ import { useCreateCheckoutSessionMutation } from "../../services/stripe";
 import { useSelector } from "react-redux";
 import { RootState } from "../../Redux/Store";
 import { toast } from "react-toastify";
+import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
 
 const PaymentMethod: React.FC = () => {
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const [createCheckoutSession] = useCreateCheckoutSessionMutation();
 const { cart,ShippingType } = useSelector<RootState,CartState>((state) => state.cartSlice);
 const { user } = useSelector<RootState, UserState>((state) => state.userSlice);
+const [loading,setLoading] = useState(false)
 
 
 const handlePayment = async () => {
     try {
+      setLoading(true);
       const response = await createCheckoutSession({
         items: cart?.items.map((item) => ({
           mongoID:item.stamp._id,
@@ -147,6 +150,8 @@ const handlePayment = async () => {
       }
       console.error("Error creating checkout session:", error)
       alert("There was an error processing your payment. Please try again.")
+    }finally{
+      setLoading(false);
     }
   }
 
@@ -168,6 +173,8 @@ const handlePayment = async () => {
       console.dir(res);
     }
   };
+
+  if(loading) return <FullscreenLoader/>
 
   return (
     <div className="p-8 min-h-screen bg-gray-100 flex justify-center items-center">

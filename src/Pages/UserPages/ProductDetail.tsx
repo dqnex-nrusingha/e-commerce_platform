@@ -427,7 +427,7 @@
 
 // export default ProductDetail;
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSingleStampsQuery } from "../../Redux/Api/adminApi";
 import {
@@ -461,12 +461,7 @@ const ProductDetail: React.FC = () => {
   const sliderRef = useRef<Slider>(null);
   const [quantity, setQuantity] = useState(1);
 
-  if (isLoading)
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
-    );
+  if(isLoading) return <FullscreenLoader/>
 
   if (isError || !stamp)
     return (
@@ -528,7 +523,7 @@ const ProductDetail: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-6 px-4 sm:px-6 lg:px-8">
       <ToastContainer />
-      {load && <FullscreenLoader />}
+      {(load || isLoading) && <FullscreenLoader />}
       <div className="max-w-6xl mx-auto">
         {/* Back button */}
         <button
@@ -653,7 +648,7 @@ const ProductDetail: React.FC = () => {
                     <FiMinus />
                   </button>
                   <div className="px-4 py-2 border-t border-b border-gray-300 bg-white text-center w-16">
-                    {quantity}
+                    {stamp.stock ? quantity : 0}
                   </div>
                   <button
                     onClick={incrementQuantity}

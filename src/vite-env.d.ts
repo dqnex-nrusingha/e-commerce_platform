@@ -234,6 +234,7 @@ interface Order50 {
   status: string;
   dateOfSale: string;
   paymentDetails: {
+    paymentId: String,
     paymentMethod: string;
     amount: number;
     amountSubtotal: number;

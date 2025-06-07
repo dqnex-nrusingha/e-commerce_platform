@@ -1,13 +1,10 @@
-
-
-// Description: This file contains the SuccessPage component, which is displayed after a successful payment.
-
-
 import type React from "react"
 import { useEffect, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { CheckCircle, ArrowRight } from "lucide-react"
 import { retrieveCheckoutSession } from "../../services/stripe"
+import { useDispatch } from "react-redux"
+import { addToCartAction } from "../../Redux/Reducer/cartSlice"
 
 interface PaymentDetails {
   id: string
@@ -21,7 +18,8 @@ interface PaymentDetails {
 }
 
 const SuccessPage: React.FC = () => {
-  const [searchParams] = useSearchParams()
+  const [searchParams] = useSearchParams();
+  const dispatch = useDispatch();
   const navigate = useNavigate()
   const [paymentDetails, setPaymentDetails] = useState<PaymentDetails | null>(null)
   const [loading, setLoading] = useState(true)
@@ -54,8 +52,9 @@ const SuccessPage: React.FC = () => {
             email: session.customer_details?.email || "No email provided",
           },
           created: session.created,
-        })
-
+        });
+        
+        dispatch(addToCartAction(null));
         setLoading(false)
       } catch (err) {
         console.error("Error verifying payment:", err)

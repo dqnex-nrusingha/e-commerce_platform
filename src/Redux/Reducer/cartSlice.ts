@@ -13,10 +13,10 @@ const cartSlice = createSlice({
     initialState,
     reducers: {
         addToCartAction:(state,action:PayloadAction<{CartData:CartData,ShippingType:string} | null>)=>{
-            state.cart = action.payload?.CartData!;
+            state.cart = action.payload?.CartData || null;
             state.loading = false;
             state.success = true;
-            state.ShippingType = action.payload?.ShippingType
+            state.ShippingType = action.payload?.ShippingType || ""
         },
         setCartLording:(state,action:PayloadAction<boolean>)=>{
             state.loading = action.payload;
