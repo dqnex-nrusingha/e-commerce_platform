@@ -44,6 +44,16 @@ export const adminApi = createApi({
     getAllUsersOrder: build.query<{success:boolean, orders:Order50[]},void>({
       query: () => `api/v1/admin/usersallorders`,
     }),
+    updateOrder: build.mutation<{success:boolean, orders:Order50[]}, {id:string,status:string} >({
+      query: ({id,status}) => ({
+        url: `api/v1/admin/updateOrder`,
+        method: "PATCH",
+        body:{id,status}
+      }),
+    }),
+    getDashBoardData: build.query<OrderChartResponse,void>({
+      query: () => `api/v1/admin/dashBoardData`,
+    }),
   }),
 });
 
@@ -55,7 +65,9 @@ export const {
   useDeleteCarouselMutation,
   useGetAllSubscribersQuery,
   useSendMailToSubscribersMutation,
-  useGetAllUsersOrderQuery
+  useGetAllUsersOrderQuery,
+  useUpdateOrderMutation,
+  useGetDashBoardDataQuery
 } = adminApi;
 
 export default adminApi;

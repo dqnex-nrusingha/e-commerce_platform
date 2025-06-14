@@ -253,3 +253,40 @@ interface Order50 {
 interface OrderTableProps {
   orders: Order50[];
 }
+
+
+type Month =
+  | "Jan" | "Feb" | "Mar" | "Apr"
+  | "May" | "Jun" | "Jul" | "Aug"
+  | "Sep" | "Oct" | "Nov" | "Dec";
+
+type BarChartDataItem = {
+  month: Month;
+  quantity: number;
+  "Russia 1858-1918": number;
+  "Russia 1919-1941": number;
+  "Russia 1941-2000": number;
+  "Russia Airmails": number;
+  "Russia Semi-postal": number;
+};
+
+type LineChartDataItem = {
+  month: Month;
+  Purchasers: number;
+};
+
+interface StampSale {
+  id: string;
+  name: string;
+  image: string;
+  unitsSold: number;
+}
+
+ type OrderChartResponse = {
+  success: boolean;
+  data: {
+    barchatData: BarChartDataItem[];
+    lineChatData: LineChartDataItem[];
+    topStampsThisMonth:StampSale[];
+  };
+};

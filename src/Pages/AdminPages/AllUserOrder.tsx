@@ -1,25 +1,39 @@
 import FullscreenLoader from "../../Components/Loader/FullscreenLoader";
-import { useGetAllUsersOrderQuery } from "../../Redux/Api/adminApi"
-import React, { useState } from "react";
+import { useGetAllUsersOrderQuery, useUpdateOrderMutation } from "../../Redux/Api/adminApi"
+import React, { useEffect, useState } from "react";
 
 const AllUserOrder = () => {
   const { data, isLoading } = useGetAllUsersOrderQuery();
-  const orders = data?.orders;
+  const [updateOrder,{isLoading:loading}] = useUpdateOrderMutation();
+  const [orders,setOrder] = useState<Order50[]>([]);
   const [editingOrderId, setEditingOrderId] = useState<string | null>(null);
   const [statusValue, setStatusValue] = useState("");
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (data?.orders) {
+      setOrder(data.orders);
+    }
+  }, [data]);
 
   const handleEditClick = (order: any) => {
     setEditingOrderId(order._id);
     setStatusValue(order.status);
   };
 
-  const handleSaveStatus = (orderId: string) => {
-    console.log(`Saving status for order ${orderId}: ${statusValue}`);
-    setEditingOrderId(null);
+  const handleSaveStatus = async(orderId: string) => {
+   try {
+      const res = await updateOrder({id:orderId,status:statusValue});
+      setOrder(res.data?.orders || []);
+      setEditingOrderId(null);
+    } catch (error) {
+      
+    }
   };
 
-  const toggleOrderDetails = (orderId: string) => {
+  const toggleOrderDetails = (e: React.MouseEvent<HTMLTableRowElement>,orderId: string) => {
+    const target = e.target as HTMLTableRowElement;
+    if (target.classList.contains("saveEdit") || target.classList.contains("selectButton")) return;
     setExpandedOrderId(expandedOrderId === orderId ? null : orderId);
   };
 
@@ -55,7 +69,7 @@ const AllUserOrder = () => {
   };
 
   return (
-    isLoading ? <FullscreenLoader /> :
+    (isLoading || loading)? <FullscreenLoader /> :
       <div className="bg-white rounded-xl shadow-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -73,7 +87,7 @@ const AllUserOrder = () => {
                 <React.Fragment key={order._id}>
                   <tr
                     className="hover:bg-gray-50 cursor-pointer transition-colors"
-                    onClick={() => toggleOrderDetails(order._id)}
+                    onClick={(e) => toggleOrderDetails(e,order._id)}
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
@@ -123,13 +137,12 @@ const AllUserOrder = () => {
                         <select
                           value={statusValue}
                           onChange={(e) => setStatusValue(e.target.value)}
-                          className="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                          className="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md selectButton"
                         >
                           <option value="pending">Pending</option>
                           <option value="processing">Processing</option>
                           <option value="shipped">Shipped</option>
                           <option value="delivered">Delivered</option>
-                          <option value="cancelled">Cancelled</option>
                         </select>
                       ) : (
                         <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusColors[order.status] || "bg-gray-100 text-gray-800"}`}>
@@ -146,14 +159,14 @@ const AllUserOrder = () => {
                       {editingOrderId === order._id ? (
                         <button
                           onClick={() => handleSaveStatus(order._id)}
-                          className="text-indigo-600 hover:text-indigo-900 bg-indigo-100 hover:bg-indigo-200 px-3 py-1 rounded-md transition-colors"
+                          className="text-indigo-600 hover:text-indigo-900 bg-indigo-100 hover:bg-indigo-200 px-3 py-1 rounded-md transition-colors saveEdit"
                         >
                           Save
                         </button>
                       ) : (
                         <button
                           onClick={() => handleEditClick(order)}
-                          className="text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-md transition-colors"
+                          className="text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-md transition-colors saveEdit"
                         >
                           Edit
                         </button>
@@ -162,7 +175,7 @@ const AllUserOrder = () => {
                   </tr>
 
                   {expandedOrderId === order._id && (
-                    <tr className="bg-gray-50">
+                    <tr className="bg-blue-300">
                       <td colSpan={5} className="px-6 py-4">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           {/* Items List */}

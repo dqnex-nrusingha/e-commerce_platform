@@ -11,42 +11,27 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+import { useGetDashBoardDataQuery } from '../../Redux/Api/adminApi';
 
 const DashBoard: React.FC = () => {
+  const {data} = useGetDashBoardDataQuery();
+
+  const categories = [
+  "Russia 1858-1918",
+  "Russia 1919-1941",
+  "Russia 1941-2000",
+  "Russia Airmails",
+  "Russia Semi-postal"
+  ];
+
+  const colors = ["#8884d8", "#82ca9d", "#ffc658", "#ff7f50", "#a28fd0"];
   // Placeholder/mock data
-  const barData = [
-    { month: 'Jan', revenueA: 1200, revenueB: 800, quantity: 50 },
-    { month: 'Feb', revenueA: 1500, revenueB: 700, quantity: 60 },
-    // ... up to 12 months ...
-  ];
+  const barData = data?.data.barchatData || [];
 
-  const userData = [
-    { month: 'Jan', users: 120 },
-    { month: 'Feb', users: 150 },
-    // ... up to 12 months ...
-  ];
+  const userData = data?.data.lineChatData || [];
 
-  const popularStamps = [
-    {
-      id: 1,
-      name: 'Blue Mountain',
-      image: 'https://via.placeholder.com/100',
-      unitsSold: 320,
-    },
-    {
-      id: 2,
-      name: 'Cityscape',
-      image: 'https://via.placeholder.com/100',
-      unitsSold: 275,
-    },
-    {
-      id: 3,
-      name: 'Sunny Beach',
-      image: 'https://via.placeholder.com/100',
-      unitsSold: 190,
-    },
-    // ... more stamps
-  ];
+
+  const popularStamps = data?.data.topStampsThisMonth || [];
 
   return (
     <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -61,8 +46,16 @@ const DashBoard: React.FC = () => {
             <YAxis yAxisId="right" orientation="right" />
             <Tooltip />
             <Legend />
-            <Bar yAxisId="left" dataKey="revenueA" stackId="a" fill="#8884d8" name="Category A" />
-            <Bar yAxisId="left" dataKey="revenueB" stackId="a" fill="#82ca9d" name="Category B" />
+            {categories.map((cat, idx) => (
+              <Bar
+                key={cat}
+                yAxisId="left"
+                dataKey={cat}
+                stackId="a"
+                fill={colors[idx % colors.length]}
+                name={cat}
+              />
+            ))}
             <Line yAxisId="right" type="monotone" dataKey="quantity" stroke="#ffc658" name="Quantity" />
           </ComposedChart>
         </ResponsiveContainer>
@@ -77,7 +70,7 @@ const DashBoard: React.FC = () => {
             <XAxis dataKey="month" />
             <YAxis />
             <Tooltip />
-            <Line type="monotone" dataKey="users" stroke="#8884d8" />
+            <Line type="monotone" dataKey="Purchasers" stroke="#8884d8" />
           </LineChart>
         </ResponsiveContainer>
       </div>

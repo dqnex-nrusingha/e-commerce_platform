@@ -408,8 +408,8 @@ const Home: React.FC = () => {
             className="w-24 md:w-32"
           />
           <p className={`${paragraphClass} text-center md:text-left`}>
-            Most of our sales take place on eBay, where we organize two exclusive
-            sales events every month. These sales feature carefully selected
+            Most of our sales take place on eBay, where we organize One exclusive
+            sales event every month. These sales feature carefully selected
             stamps and postal artifacts for collectors of all levels.
           </p>
         </div>
@@ -447,9 +447,9 @@ const Home: React.FC = () => {
       </p>
 
       {/* Stamp Categories */}
-      <h2 className="text-2xl font-bold text-blue-800 mt-10">
+      {/* <h2 className="text-2xl font-bold text-blue-800 mt-10">
         Displaying Different Stamp Categories
-      </h2>
+      </h2> */}
       <div className="w-full px-[10%] text-sm">
         <StampCarousel stampCategories={stampCategories?.Carousels!} />
       </div>
