@@ -197,11 +197,15 @@ import ReCAPTCHA from 'react-google-recaptcha';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook, faInstagram, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { contactus } from "../../assets/image";
+import { useContactusMutation } from "../../Redux/Api/userApi";
+import { toast } from "react-toastify";
+
 
 const ContactUs: React.FC = () => {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);
+  const [contact] = useContactusMutation();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -211,17 +215,17 @@ const ContactUs: React.FC = () => {
     setCaptchaValue(value);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!captchaValue) {
-      alert("Please verify the CAPTCHA");
-      return;
-    }
-    setLoading(true);
-    setTimeout(() => {
-      alert("Form submitted successfully!");
+  const handleSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!captchaValue) {
+        alert("Please verify the CAPTCHA");
+        return;
+      }
+      setLoading(true);
+      const res = await contact(formData);
       setLoading(false);
-    }, 2000);
+      toast.success(res.data?.message);
+      setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   const contactData = [

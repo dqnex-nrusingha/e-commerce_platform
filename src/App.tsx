@@ -29,6 +29,7 @@ import EmailCampaign from "./Pages/AdminPages/EmailCampaign";
 import DashBoard from "./Pages/AdminPages/DashBoard";
 import AllOrder from "./Pages/UserPages/AllOrder";
 import AllUserOrder from "./Pages/AdminPages/AllUserOrder";
+import FeedBack from "./Pages/AdminPages/FeedBack";
 
 
 const App = () => {
@@ -83,6 +84,7 @@ const App = () => {
             <Route path="addcarousel" element={<AddCarousel/>}/>
             <Route path="EmailCampaign" element={<EmailCampaign/>}/>
             <Route path="all/orders" element={<AllUserOrder/>}/>
+            <Route path="all/feedbacks" element={<FeedBack/>}/>
             <Route path="stamps/:id" element={<UpdateStamp/>}/>
             <Route path="carouselimage/:id" element={<UpdateCarousel/>}/>
           </Route> 

@@ -54,6 +54,9 @@ export const adminApi = createApi({
     getDashBoardData: build.query<OrderChartResponse,void>({
       query: () => `api/v1/admin/dashBoardData`,
     }),
+    getAllFeedback: build.query<ContactData,void>({
+      query: () => `api/v1/admin/all/feedback`,
+    }),
   }),
 });
 
@@ -67,7 +70,8 @@ export const {
   useSendMailToSubscribersMutation,
   useGetAllUsersOrderQuery,
   useUpdateOrderMutation,
-  useGetDashBoardDataQuery
+  useGetDashBoardDataQuery,
+  useGetAllFeedbackQuery
 } = adminApi;
 
 export default adminApi;

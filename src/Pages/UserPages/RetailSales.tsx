@@ -573,6 +573,9 @@ const RetailSales: React.FC = () => {
     "Russia 1941-2000",
     "Russia Airmails",
     "Russia Semi-postal",
+    "Local issues",
+    "Offices Abroad",
+    "Foreign Issues",
   ];
 
   const productCategories = products?.map((p) => p.categories) || [];

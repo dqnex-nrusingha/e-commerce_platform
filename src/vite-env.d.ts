@@ -290,3 +290,20 @@ interface StampSale {
     topStampsThisMonth:StampSale[];
   };
 };
+
+
+interface Contact {
+  _id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+interface ContactData {
+  success: boolean;
+  allContacts: Contact[];
+}

@@ -173,6 +173,18 @@ const SideBar: React.FC = () => {
               <FiList className="mr-3" />
               All Orders
             </NavLink>
+            <NavLink
+              to="/admin/all/feedbacks"
+              onClick={() => isMobile && setIsOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center p-3 rounded-lg mb-1 transition-colors ${
+                  isActive ? 'bg-blue-600' : 'hover:bg-gray-700'
+                }`
+              }
+            >
+              <FiList className="mr-3" />
+              All Messages
+            </NavLink>
           </div>
 
           <div className="mb-6">

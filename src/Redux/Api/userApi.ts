@@ -61,7 +61,14 @@ export const userApi = createApi({
     userOrder: build.query<{success: boolean, orders:OrderResponse[]},void>({
       query: () => "/api/v1/user/orders",
     }),
+    contactus : build.mutation<{message:string},{ name: string, email: string, subject: string, message: string }>({
+      query: (param) => ({
+        url: "/api/v1/user/contact/us",
+        method: 'POST',
+        body: param,
+        }),
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation,useUserOrderQuery } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation,useUserOrderQuery,useContactusMutation } = userApi;
