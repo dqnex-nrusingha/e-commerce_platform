@@ -273,7 +273,7 @@ const Header: React.FC = () => {
           {[
             { path: "/", name: "Home" },
             { path: "/about-us", name: "About Us" },
-            { path: "/retail-sales", name: "Stamps for sale" },
+            { path: "/retail-sales", name: "Stamps for sale" },
             { path: "/contact-us", name: "Contact Us" },
           ].map((item) => (
             <Link

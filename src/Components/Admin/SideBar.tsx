@@ -173,7 +173,7 @@ const SideBar: React.FC = () => {
               <FiList className="mr-3" />
               All Orders
             </NavLink>
-            <NavLink
+            {/* <NavLink
               to="/admin/all/feedbacks"
               onClick={() => isMobile && setIsOpen(false)}
               className={({ isActive }) =>
@@ -184,7 +184,7 @@ const SideBar: React.FC = () => {
             >
               <FiList className="mr-3" />
               All Messages
-            </NavLink>
+            </NavLink> */}
           </div>
 
           <div className="mb-6">

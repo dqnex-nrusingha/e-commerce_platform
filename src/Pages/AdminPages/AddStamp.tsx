@@ -180,9 +180,9 @@ const AddStamp: React.FC = () => {
             <option value="Russia 1941-2000">Russia 1941-2000</option>
             <option value="Russia Airmails">Russia Airmails</option>
             <option value="Russia Semi-postal">Russia Semi-postal</option>
-            <option value="Russia Semi-postal">Local issues</option>
-            <option value="Russia Semi-postal">Offices Abroad</option>
-            <option value="Russia Semi-postal">Foreign Issues</option>
+            <option value="Local issues">Local issues</option>
+            <option value="Offices Abroad">Offices Abroad</option>
+            <option value="Foreign Issues">Foreign Issues</option>
           </select>
         </div>
 
