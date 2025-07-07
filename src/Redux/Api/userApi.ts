@@ -68,7 +68,11 @@ export const userApi = createApi({
         body: param,
         }),
     }),
+    getAllCategories: build.query<{_id:string,name:string}[],void>({
+      query: () => "/api/v1/user/allcategories",
+    }),
   }),
 })
 
-export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation,useUserOrderQuery,useContactusMutation } = userApi;
+export const { useUserRegisterMutation,useUserLoginMutation,useUserInfoQuery,useUserAllStampsQuery,useGetWaveImgQuery,useAddToCartMutation,useUserCartItemQuery,useUpdateCartItemMutation,useRemoveCartItemMutation,useRemoveAllCartItemMutation,useSubscribeMailServiceMutation,useUserOrderQuery,useContactusMutation,useGetAllCategoriesQuery } = userApi;
+
